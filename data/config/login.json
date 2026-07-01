@@ -1,0 +1,15 @@
+{
+    "data": [
+        {
+            "username": "Nguyễn Gia Hưng",
+            "author_id": "849987440929228204",
+            "imei": "...",
+            "prefix": ",",
+            "session_cookies": {...},
+            "is_main_bot": true,
+            "status": true,
+            "login": 24,
+            "created_at": "2026-05-24T10:07:01.080005"
+        }
+    ]
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ bot.username }} - Chi tiết Bot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-robot"></i> {{ bot.username }}</h1>
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i> Thông tin Bot
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Tên Bot</div>
+                    <div class="info-value">{{ bot.username }}</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">ID (Author ID)</div>
+                    <div class="info-value"><code>{{ bot.author_id }}</code></div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Prefix</div>
+                    <div class="info-value">{{ bot.prefix }}</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Trạng thái</div>
+                    {% if bot.status %}
+                        <span class="status-badge status-active">
+                            <i class="fas fa-check-circle"></i> Hoạt động
+                        </span>
+                    {% else %}
+                        <span class="status-badge status-inactive">
+                            <i class="fas fa-pause-circle"></i> Không hoạt động
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Bot chính</div>
+                    <div class="info-value">
+                        {% if bot.is_main_bot %}
+                            <span style="color: #4caf50;"><i class="fas fa-check"></i> True</span>
+                        {% else %}
+                            <span style="color: #999;"><i class="fas fa-times"></i> Không</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if bot.kich_hoat %}
+                <div class="info-group">
+                    <div class="info-label">Kích hoạt lúc</div>
+                    <div class="info-value">{{ bot.kich_hoat }}</div>
+                </div>
+                {% endif %}
+
+                {% if bot.het_han %}
+                <div class="info-group">
+                    <div class="info-label">Hạn sử dụng</div>
+                    <div class="info-value">{{ bot.het_han }}</div>
+                </div>
+                {% endif %}
+            </div>
+
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-history"></i> Nhật ký hệ thống
+                </div>
+
+                {% if logs.messages %}
+                    <div style="margin-bottom: 20px;">
+                        <div class="info-label" style="margin-bottom: 10px;">
+                            <i class="fas fa-comment"></i> Tin nhắn gần đây
+                        </div>
+                        <div class="log-container">
+                            {% for message in logs.messages[-20:] %}
+                                <div class="log-line log-success">
+                                    {{ message.strip() }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if not logs.messages and not logs.errors %}
+                    <div class="empty-log">
+                        <i class="fas fa-inbox" style="font-size: 32px; color: #ddd;"></i>
+                        <p style="margin-top: 10px;">Chưa có nhật ký nào</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto refresh logs mỗi 5 giây
+        // setTimeout(function() {
+        //     location.reload();
+        // }, 5000);
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zBot Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #090b10;
+  --surface:  #0e1117;
+  --panel:    #141820;
+  --border:   #1e2535;
+  --accent:   #00e5ff;
+  --accent2:  #7c3aed;
+  --green:    #00ff88;
+  --red:      #ff3b5c;
+  --yellow:   #f59e0b;
+  --text:     #e2e8f0;
+  --muted:    #4a5568;
+  --mono:     'Space Mono', monospace;
+  --sans:     'Syne', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.layout{display:flex;height:100vh;}
+.sidebar{
+  width:240px;flex-shrink:0;background:var(--surface);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  position:relative;z-index:10;
+}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.logo{
+  padding:24px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.logo-icon{
+  width:36px;height:36px;background:var(--accent);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;position:relative;flex-shrink:0;
+}
+.logo-icon::after{
+  content:'';position:absolute;inset:-2px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  z-index:-1;opacity:.5;filter:blur(4px);
+}
+.logo-text{font-family:var(--sans);font-weight:800;font-size:18px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-sub{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;margin-top:2px;}
+
+.nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border-radius:8px;cursor:pointer;transition:all .15s;
+  font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+  border:1px solid transparent;text-decoration:none;
+}
+.nav-item:hover{background:var(--panel);color:var(--text);border-color:var(--border);}
+.nav-item.active{
+  background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(124,58,237,.1));
+  color:var(--accent);border-color:rgba(0,229,255,.25);
+}
+.nav-item .icon{font-size:16px;width:20px;text-align:center;}
+.nav-sep{height:1px;background:var(--border);margin:8px 0;}
+
+.status-bar{
+  padding:16px;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.status-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:6px;
+  box-shadow:0 0 6px var(--green);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* ── Header ─────────────────────────────────────────────── */
+.topbar{
+  padding:20px 28px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface);position:sticky;top:0;z-index:5;
+}
+.page-title{font-size:20px;font-weight:800;}
+.page-title span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px;font-family:var(--mono);}
+.topbar-actions{display:flex;gap:10px;align-items:center;}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 16px;
+  border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;border:1px solid transparent;transition:all .15s;
+  font-family:var(--sans);
+}
+.btn-primary{
+  background:var(--accent);color:#000;border-color:var(--accent);
+}
+.btn-primary:hover{background:#00cfee;box-shadow:0 0 16px rgba(0,229,255,.3);}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
+.btn-ghost:hover{background:var(--panel);border-color:var(--accent);color:var(--accent);}
+.btn-danger{background:rgba(255,59,92,.15);color:var(--red);border-color:rgba(255,59,92,.3);}
+.btn-danger:hover{background:rgba(255,59,92,.25);}
+.btn-success{background:rgba(0,255,136,.15);color:var(--green);border-color:rgba(0,255,136,.3);}
+.btn-success:hover{background:rgba(0,255,136,.25);}
+.btn-sm{padding:5px 10px;font-size:11px;}
+
+/* ── Content ─────────────────────────────────────────────── */
+.content{padding:24px 28px;flex:1;}
+
+/* ── Stat cards ─────────────────────────────────────────── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:20px;position:relative;overflow:hidden;transition:border-color .2s;
+}
+.stat-card:hover{border-color:var(--accent);}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;
+  transition:opacity .2s;
+}
+.stat-card:hover::before{opacity:1;}
+.stat-label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.stat-value{font-size:28px;font-weight:800;line-height:1;}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:6px;font-family:var(--mono);}
+.stat-icon{position:absolute;right:16px;top:16px;font-size:22px;opacity:.3;}
+
+/* ── Bot Cards Grid ──────────────────────────────────────── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.section-title{font-size:15px;font-weight:800;letter-spacing:.02em;}
+
+.bots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:24px;}
+.bot-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:20px;transition:all .2s;position:relative;overflow:hidden;
+}
+.bot-card.online{border-color:rgba(0,255,136,.3);}
+.bot-card.online::before{
+  content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:var(--green);border-radius:3px 0 0 3px;
+}
+.bot-card.offline::before{
+  content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:var(--muted);border-radius:3px 0 0 3px;
+}
+.bot-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+
+.bot-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.bot-avatar{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  flex-shrink:0;
+}
+.bot-info{flex:1;min-width:0;}
+.bot-name{font-weight:800;font-size:14px;margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bot-id{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.bot-badge{
+  padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;
+  font-family:var(--mono);letter-spacing:.05em;flex-shrink:0;
+}
+.badge-online{background:rgba(0,255,136,.15);color:var(--green);border:1px solid rgba(0,255,136,.3);}
+.badge-offline{background:rgba(74,85,104,.2);color:var(--muted);border:1px solid var(--border);}
+.badge-main{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(124,58,237,.2));
+  color:var(--accent);border:1px solid rgba(0,229,255,.3);}
+
+.bot-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.bot-meta-item{background:var(--panel);border-radius:7px;padding:8px 10px;}
+.bot-meta-label{font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:3px;}
+.bot-meta-val{font-size:12px;font-weight:700;font-family:var(--mono);color:var(--text);}
+
+.bot-actions{display:flex;gap:8px;}
+.bot-actions .btn{flex:1;justify-content:center;}
+
+/* ── Logs Panel ──────────────────────────────────────────── */
+.log-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;
+}
+.log-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--panel);
+}
+.log-title{font-size:13px;font-weight:800;letter-spacing:.03em;}
+.log-body{
+  height:260px;overflow-y:auto;padding:12px 16px;
+  font-family:var(--mono);font-size:11px;line-height:1.7;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.log-body::-webkit-scrollbar{width:4px;}
+.log-body::-webkit-scrollbar-track{background:transparent;}
+.log-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.log-line{display:flex;gap:10px;padding:2px 0;border-bottom:1px solid rgba(30,37,53,.5);}
+.log-line:last-child{border-bottom:none;}
+.log-time{color:var(--muted);flex-shrink:0;}
+.log-tag{flex-shrink:0;font-weight:700;}
+.log-tag.info{color:var(--accent);}
+.log-tag.warn{color:var(--yellow);}
+.log-tag.err{color:var(--red);}
+.log-tag.ok{color:var(--green);}
+.log-msg{color:var(--text);word-break:break-word;}
+
+/* ── Modal ───────────────────────────────────────────────── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(9,11,16,.85);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  width:min(520px,90vw);max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.6);
+  animation:modalIn .2s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(12px);}to{opacity:1;transform:none;}}
+.modal-header{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-size:16px;font-weight:800;}
+.modal-close{
+  width:30px;height:30px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.modal-close:hover{background:var(--panel);color:var(--text);}
+.modal-body{padding:24px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
+
+/* ── Form ────────────────────────────────────────────────── */
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--muted);
+  font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;}
+.form-input,.form-select{
+  width:100%;padding:10px 12px;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);font-family:var(--mono);font-size:12px;
+  transition:.15s;outline:none;
+}
+.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,.1);}
+.form-input::placeholder{color:var(--muted);}
+.form-select{cursor:pointer;}
+.form-select option{background:var(--panel);}
+.form-toggle{display:flex;align-items:center;gap:10px;}
+.toggle{
+  width:40px;height:22px;background:var(--border);border-radius:11px;
+  cursor:pointer;position:relative;transition:.2s;border:none;flex-shrink:0;
+}
+.toggle.on{background:var(--green);}
+.toggle::after{
+  content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;
+  background:#fff;border-radius:50%;transition:.2s;
+}
+.toggle.on::after{left:21px;}
+.toggle-label{font-size:13px;font-weight:700;}
+
+/* ── QR modal ────────────────────────────────────────────── */
+.qr-box{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:24px;text-align:center;margin-bottom:16px;
+}
+.qr-img{width:200px;height:200px;border-radius:8px;display:block;margin:0 auto;}
+.qr-status{
+  font-family:var(--mono);font-size:12px;margin-top:12px;
+  padding:8px 16px;border-radius:6px;display:inline-block;
+}
+.qr-status.waiting{background:rgba(245,158,11,.15);color:var(--yellow);}
+.qr-status.scanned{background:rgba(0,229,255,.15);color:var(--accent);}
+.qr-status.confirmed{background:rgba(0,255,136,.15);color:var(--green);}
+
+/* ── Toast ───────────────────────────────────────────────── */
+.toast-container{position:fixed;top:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{
+  padding:12px 18px;border-radius:9px;font-size:13px;font-weight:700;
+  font-family:var(--sans);border:1px solid;min-width:240px;
+  animation:toastIn .25s ease;display:flex;align-items:center;gap:10px;
+  backdrop-filter:blur(12px);
+}
+.toast.success{background:rgba(0,255,136,.15);border-color:rgba(0,255,136,.4);color:var(--green);}
+.toast.error{background:rgba(255,59,92,.15);border-color:rgba(255,59,92,.4);color:var(--red);}
+.toast.info{background:rgba(0,229,255,.15);border-color:rgba(0,229,255,.4);color:var(--accent);}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+
+/* ── Loading ─────────────────────────────────────────────── */
+.spinner{
+  width:20px;height:20px;border:2px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin .7s linear infinite;display:inline-block;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.empty{
+  text-align:center;padding:48px;color:var(--muted);
+  font-family:var(--mono);font-size:13px;
+}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:.4;}
+
+/* ── Command table ───────────────────────────────────────── */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.table{width:100%;border-collapse:collapse;}
+.table th{
+  padding:11px 16px;text-align:left;font-size:11px;font-weight:700;
+  color:var(--muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  background:var(--panel);border-bottom:1px solid var(--border);
+}
+.table td{
+  padding:11px 16px;font-size:12px;border-bottom:1px solid rgba(30,37,53,.5);
+  font-family:var(--mono);
+}
+.table tr:last-child td{border-bottom:none;}
+.table tr:hover td{background:var(--panel);}
+
+/* ── Tabs ────────────────────────────────────────────────── */
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--panel);
+  padding:4px;border-radius:9px;border:1px solid var(--border);}
+.tab{
+  flex:1;padding:8px;text-align:center;font-size:12px;font-weight:700;
+  cursor:pointer;border-radius:6px;transition:.15s;letter-spacing:.03em;color:var(--muted);
+  font-family:var(--sans);
+}
+.tab.active{background:var(--surface);color:var(--accent);border:1px solid rgba(0,229,255,.3);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;}
+
+/* ── Misc ────────────────────────────────────────────────── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.chip{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;
+  font-size:10px;font-family:var(--mono);font-weight:700;letter-spacing:.04em;
+}
+.chip-blue{background:rgba(0,229,255,.12);color:var(--accent);}
+.chip-purple{background:rgba(124,58,237,.15);color:#a78bfa;}
+
+/* ===== POLISH ===== */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+::selection{background:rgba(0,229,255,.25);color:var(--text);}
+.btn:focus-visible,.form-input:focus,.form-select:focus{outline:2px solid rgba(0,229,255,.5);outline-offset:2px;}
+.stat-card,.bot-card,.log-panel,.table-wrap{transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.4);}
+
+/* ===== RESPONSIVE ===== */
+.menu-toggle{display:none;background:var(--panel);color:var(--text);border:1px solid var(--border);
+  width:38px;height:38px;border-radius:8px;cursor:pointer;align-items:center;justify-content:center;font-size:16px;}
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:90;}
+.sidebar-backdrop.open{display:block;}
+
+@media (max-width: 1100px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-2{grid-template-columns:1fr;}
+}
+@media (max-width: 860px){
+  .sidebar{position:fixed;top:0;left:0;bottom:0;z-index:100;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+  .sidebar.open{transform:none;}
+  .layout{display:block;}
+  .main{margin-left:0;height:auto;}
+  .menu-toggle{display:inline-flex;}
+  .topbar{padding:14px 16px;gap:10px;flex-wrap:wrap;}
+  .page-title{font-size:16px;}
+  .content{padding:18px 14px;}
+  .bots-grid{grid-template-columns:1fr;}
+  .bot-meta{grid-template-columns:1fr 1fr;}
+  .log-body{height:240px;}
+  #log-body-full{height:calc(100vh - 320px) !important;}
+  .modal{padding:0;}
+  .modal-body{padding:18px;}
+  .modal-header,.modal-footer{padding:14px 18px;}
+}
+@media (max-width: 480px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .stat-value{font-size:22px;}
+  .stat-card{padding:16px;}
+  .bot-actions{flex-wrap:wrap;}
+  .bot-actions .btn{flex:1 1 calc(50% - 4px);}
+  .qr-img{width:160px;height:160px;}
+  .toast{min-width:auto;max-width:calc(100vw - 32px);}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <div class="logo-text">zBot</div>
+      <div class="logo-sub">CONTROL PANEL</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a class="nav-item active" data-page="dashboard">
+      <span class="icon">▣</span> Dashboard
+    </a>
+    <a class="nav-item" data-page="bots">
+      <span class="icon">🤖</span> Bots Manager
+    </a>
+    <a class="nav-item" data-page="commands">
+      <span class="icon">⌨</span> Commands
+    </a>
+    <a class="nav-item" data-page="logs">
+      <span class="icon">📋</span> Logs
+    </a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" data-page="settings">
+      <span class="icon">⚙</span> Settings
+    </a>
+  </nav>
+  <div class="status-bar">
+    <span class="status-dot"></span>
+    <span id="sidebar-status">System Online</span><br>
+    <span id="sidebar-time" style="margin-top:4px;display:block;"></span>
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sb-backdrop" onclick="document.querySelector('.sidebar').classList.remove('open');this.classList.remove('open');"></div>
+
+<!-- ── Main ── -->
+<div class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+      <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open');document.getElementById('sb-backdrop').classList.toggle('open');">☰</button>
+      <div class="page-title" id="topbar-title">Dashboard <span id="topbar-sub">overview</span></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+      <button class="btn btn-primary btn-sm" onclick="openAddBot()">+ Add Bot</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="content-area">
+
+    <!-- ══ Page: Dashboard ══ -->
+    <div id="page-dashboard" class="tab-content active">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Bots</div><div class="stat-value" id="stat-total">—</div><div class="stat-sub">registered</div><div class="stat-icon">🤖</div></div>
+        <div class="stat-card"><div class="stat-label">Online</div><div class="stat-value" id="stat-online" style="color:var(--green)">—</div><div class="stat-sub">active right now</div><div class="stat-icon">🟢</div></div>
+        <div class="stat-card"><div class="stat-label">Offline</div><div class="stat-value" id="stat-offline" style="color:var(--muted)">—</div><div class="stat-sub">inactive</div><div class="stat-icon">⭕</div></div>
+        <div class="stat-card"><div class="stat-label">Main Bot</div><div class="stat-value" id="stat-main" style="color:var(--accent);font-size:14px;margin-top:4px">—</div><div class="stat-sub">primary instance</div><div class="stat-icon">⭐</div></div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">🤖 All Bots</div>
+        <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">Auto-refresh every 30s</div>
+      </div>
+      <div class="bots-grid" id="bots-grid-dash">
+        <div class="empty"><div class="spinner"></div></div>
+      </div>
+
+      <div class="section-header" style="margin-top:8px">
+        <div class="section-title">📋 Recent Logs</div>
+        <button class="btn btn-ghost btn-sm" onclick="loadLogs()">Load</button>
+      </div>
+      <div class="log-panel">
+        <div class="log-header">
+          <div class="log-title">System Log Stream</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="form-select" style="width:100px;padding:4px 8px;font-size:11px" onchange="filterLogs(this.value)">
+              <option value="all">All</option>
+              <option value="info">INFO</option>
+              <option value="warn">WARN</option>
+              <option value="error">ERROR</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="clearLogDisplay()">Clear</button>
+          </div>
+        </div>
+        <div class="log-body" id="log-body">
+          <div style="color:var(--muted);font-family:var(--mono);padding:8px;text-align:center">Click "Load" to fetch logs...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Page: Bots Manager ══ -->
+    <div id="page-bots" class="tab-content">
+      <div class="bots-grid" id="bots-grid-full">
+        <div class="empty"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- ══ Page: Commands ══ -->
+    <div id="page-commands" class="tab-content">
+      <div class="section-header" style="margin-bottom:12px">
+        <div>
+          <div class="section-title">⌨ Command Manager</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--mono)">Select a bot to manage its commands</div>
+        </div>
+        <select class="form-select" id="cmd-bot-select" style="width:200px" onchange="loadCommands()">
+          <option value="">— Select Bot —</option>
+        </select>
+      </div>
+      <div class="table-wrap" id="cmd-table-wrap">
+        <div class="empty"><div class="empty-icon">⌨</div>Select a bot above</div>
+      </div>
+    </div>
+
+    <!-- ══ Page: Logs ══ -->
+    <div id="page-logs" class="tab-content">
+      <div class="log-panel">
+        <div class="log-header">
+          <div class="log-title">📋 Full Log Viewer</div>
+          <div style="display:flex;gap:8px;">
+            <select class="form-select" style="width:110px;padding:4px 8px;font-size:11px" id="log-type-select" onchange="loadLogs()">
+              <option value="all">All Logs</option>
+              <option value="message">Messages</option>
+              <option value="error">Errors</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadLogs()">↻ Refresh</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearLogDisplay()">🗑 Clear</button>
+          </div>
+        </div>
+        <div class="log-body" id="log-body-full" style="height:calc(100vh - 260px)"></div>
+      </div>
+    </div>
+
+    <!-- ══ Page: Settings ══ -->
+    <div id="page-settings" class="tab-content">
+      <div class="grid-2">
+        <div>
+          <div class="section-title" style="margin-bottom:16px">⚙ System Config</div>
+          <div class="log-panel">
+            <div class="log-header"><div class="log-title">Login Database</div></div>
+            <div style="padding:20px;">
+              <div class="form-group">
+                <label class="form-label">Login Config Path</label>
+                <input class="form-input" value="config/login.json" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bot Config Dir</label>
+                <input class="form-input" value="config/bot/" readonly>
+              </div>
+              <button class="btn btn-ghost" onclick="reloadConfig()">↺ Reload Config</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title" style="margin-bottom:16px">📊 System Info</div>
+          <div class="log-panel">
+            <div class="log-header"><div class="log-title">Runtime Status</div></div>
+            <div style="padding:20px;" id="sys-info">
+              <div class="form-group"><label class="form-label">Flask Port</label><input class="form-input" value="5005" readonly></div>
+              <div class="form-group"><label class="form-label">Bot Engine</label><input class="form-input" value="zBot Core v1.0" readonly></div>
+              <div class="form-group"><label class="form-label">API</label><input class="form-input" value="Zalo Private WS API" readonly></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- ── Toast Container ── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ── Modal: Add/Edit Bot ── -->
+<div class="modal-overlay" id="modal-bot">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-bot-title">➕ Add New Bot</div>
+      <button class="modal-close" onclick="closeModal('modal-bot')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-bot-id">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-input" id="bot-username" placeholder="Bot display name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Author ID</label>
+          <input class="form-input" id="bot-author-id" placeholder="Zalo user ID">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">IMEI</label>
+        <input class="form-input" id="bot-imei" placeholder="Device IMEI string">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Session Cookie (zpw_sek)</label>
+        <input class="form-input" id="bot-cookie" placeholder="zpw_sek cookie value">
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Prefix</label>
+          <input class="form-input" id="bot-prefix" placeholder="e.g. ." style="width:80px">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expire Date</label>
+          <input class="form-input" type="text" id="bot-expire" placeholder="HH:MM:SS/DD/MM/YYYY">
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-toggle">
+          <button class="toggle" id="toggle-main" onclick="toggleBtn(this)"></button>
+          <span class="toggle-label">Main Bot</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:4px">(primary bot instance)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-toggle">
+          <button class="toggle on" id="toggle-status" onclick="toggleBtn(this)"></button>
+          <span class="toggle-label">Active Status</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between">
+      <button class="btn btn-accent" onclick="openQRFromAddBot()" id="btn-qr-in-modal" style="background:rgba(0,229,255,.12);color:var(--accent);border:1px solid var(--accent)">📱 QR Login</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="closeModal('modal-bot')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveBot()">💾 Save Bot</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal: QR Login ── -->
+<div class="modal-overlay" id="modal-qr">
+  <div class="modal" style="width:400px">
+    <div class="modal-header">
+      <div class="modal-title">📱 QR Login</div>
+      <button class="modal-close" onclick="cancelQR()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Bước 1: Nhập tên & prefix trước khi quét -->
+      <div id="qr-step-info">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;font-family:var(--mono)">
+          Nhập thông tin bot trước khi quét QR
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tên bot <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="qr-bot-name" placeholder="VD: Bot Chính" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prefix <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="qr-bot-prefix" placeholder="VD: ." style="width:100px" maxlength="5" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <div class="form-toggle">
+            <button class="toggle" id="qr-toggle-main" onclick="toggleBtn(this)"></button>
+            <span class="toggle-label">Main Bot</span>
+            <span style="font-size:11px;color:var(--muted);margin-left:4px">(bot chính, lắng nghe lệnh)</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">
+          Sau khi nhấn "Tạo QR", mở Zalo → quét mã → xác nhận trên điện thoại.
+        </div>
+      </div>
+
+      <!-- Bước 2: Hiển thị QR sau khi nhấn nút -->
+      <div id="qr-step-scan" style="display:none;text-align:center">
+        <div id="qr-loading" style="padding:48px 0">
+          <div class="spinner" style="margin:0 auto;width:36px;height:36px;border-width:3px"></div>
+          <div style="margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted)">Đang tạo mã QR...</div>
+        </div>
+        <div id="qr-box-inner" style="display:none">
+          <img id="qr-image" class="qr-img" style="display:block;margin:0 auto">
+          <div id="qr-status-text" class="qr-status waiting" style="margin-top:12px;display:inline-block">⏳ Chờ quét QR...</div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:10px">
+            Mở Zalo → Quét QR → Xác nhận trên điện thoại
+          </div>
+          <div id="qr-bot-info-preview" style="margin-top:12px;padding:10px;background:var(--panel);border-radius:8px;font-size:12px;color:var(--muted);text-align:left"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer" id="qr-modal-footer">
+      <button class="btn btn-ghost" onclick="cancelQR()">Hủy</button>
+      <button class="btn btn-primary" id="qr-start-btn" onclick="startQRScan()">📷 Tạo QR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal: Bot Detail ── -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" style="width:560px">
+    <div class="modal-header">
+      <div class="modal-title" id="detail-title">Bot Detail</div>
+      <button class="modal-close" onclick="closeModal('modal-detail')">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-detail')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────
+let allBots = [];
+let currentQRSession = null;
+let qrPollInterval = null;
+let logFilter = 'all';
+
+// ── Init ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  loadBots();
+  updateClock();
+  setInterval(updateClock, 1000);
+  setInterval(loadBots, 30000);
+});
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('sidebar-time').textContent = now.toLocaleTimeString('vi-VN', {hour12:false});
+}
+
+// ── Navigation ────────────────────────────────────────────────
+function initNav() {
+  document.querySelectorAll('.nav-item[data-page]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      const page = el.getAttribute('data-page');
+      showPage(page);
+    });
+  });
+}
+
+function showPage(page) {
+  document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const titles = {dashboard:'Dashboard',bots:'Bots Manager',commands:'Commands',logs:'Logs',settings:'Settings'};
+  document.getElementById('topbar-title').innerHTML = titles[page] + ' <span id="topbar-sub">' + page + '</span>';
+  if (page === 'bots') renderBotsPage();
+  if (page === 'commands') populateBotSelect();
+  if (page === 'logs') loadLogs();
+}
+
+// ── API Helpers ───────────────────────────────────────────────
+async function api(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+// ── Toast ─────────────────────────────────────────────────────
+function toast(msg, type='info') {
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ── Load Bots ─────────────────────────────────────────────────
+async function loadBots() {
+  try {
+    const data = await api('GET', '/gui/api/bots');
+    allBots = data.bots || [];
+    updateStats();
+    renderBotsDash();
+    renderBotsPage();
+    populateBotSelect();
+  } catch(e) { toast('Failed to load bots: '+e.message,'error'); }
+}
+
+function updateStats() {
+  const online = allBots.filter(b=>b.status).length;
+  const main = allBots.find(b=>b.is_main_bot);
+  document.getElementById('stat-total').textContent = allBots.length;
+  document.getElementById('stat-online').textContent = online;
+  document.getElementById('stat-offline').textContent = allBots.length - online;
+  document.getElementById('stat-main').textContent = main ? (main.username || main.author_id) : 'None';
+}
+
+// ── Render Bot Card ───────────────────────────────────────────
+function botCard(bot) {
+  const online = bot.status;
+  const isMain = bot.is_main_bot;
+  const avatar = online ? '🟢' : '⚫';
+  const expire = bot.het_han ? `<div class="bot-meta-item"><div class="bot-meta-label">Expires</div><div class="bot-meta-val">${bot.het_han}</div></div>` : '';
+  return `
+  <div class="bot-card ${online?'online':'offline'}" id="card-${bot.author_id}">
+    <div class="bot-header">
+      <div class="bot-avatar">${avatar}</div>
+      <div class="bot-info">
+        <div class="bot-name">${bot.username || 'Unnamed Bot'}</div>
+        <div class="bot-id">${(bot.author_id||'').slice(0,16)}...</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        <span class="bot-badge ${online?'badge-online':'badge-offline'}">${online?'ONLINE':'OFFLINE'}</span>
+        ${isMain?'<span class="bot-badge badge-main">MAIN</span>':''}
+      </div>
+    </div>
+    <div class="bot-meta">
+      <div class="bot-meta-item"><div class="bot-meta-label">Prefix</div><div class="bot-meta-val">${bot.prefix||'—'}</div></div>
+      <div class="bot-meta-item"><div class="bot-meta-label">Status</div><div class="bot-meta-val" style="color:${online?'var(--green)':'var(--muted)'}">${online?'Running':'Stopped'}</div></div>
+      ${expire}
+    </div>
+    <div class="bot-actions">
+      ${online
+        ? `<button class="btn btn-danger btn-sm" onclick="stopBot('${bot.author_id}')">⏹ Stop</button>`
+        : `<button class="btn btn-success btn-sm" onclick="startBot('${bot.author_id}')">▶ Start</button>`}
+      <button class="btn btn-ghost btn-sm" onclick="editBot('${bot.author_id}')">✏ Edit</button>
+      <button class="btn btn-ghost btn-sm" onclick="showDetail('${bot.author_id}')">👁</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteBot('${bot.author_id}')">🗑</button>
+    </div>
+  </div>`;
+}
+
+function renderBotsDash() {
+  const el = document.getElementById('bots-grid-dash');
+  if (!allBots.length) { el.innerHTML = '<div class="empty"><div class="empty-icon">🤖</div>No bots configured</div>'; return; }
+  el.innerHTML = allBots.map(botCard).join('');
+}
+function renderBotsPage() {
+  const el = document.getElementById('bots-grid-full');
+  if (!el) return;
+  if (!allBots.length) { el.innerHTML = '<div class="empty"><div class="empty-icon">🤖</div>No bots configured. Click "+ Add Bot" to get started.</div>'; return; }
+  el.innerHTML = allBots.map(botCard).join('');
+}
+
+// ── Bot Actions ───────────────────────────────────────────────
+async function startBot(id) {
+  toast('Starting bot...','info');
+  const r = await api('POST', `/gui/api/bot/${id}/start`);
+  if (r.success) { toast('Bot started!','success'); loadBots(); }
+  else toast('Error: '+r.message,'error');
+}
+async function stopBot(id) {
+  toast('Stopping bot...','info');
+  const r = await api('POST', `/gui/api/bot/${id}/stop`);
+  if (r.success) { toast('Bot stopped','success'); loadBots(); }
+  else toast('Error: '+r.message,'error');
+}
+async function deleteBot(id) {
+  if (!confirm('Delete this bot? This cannot be undone.')) return;
+  const r = await api('DELETE', `/gui/api/bot/${id}`);
+  if (r.success) { toast('Bot deleted','success'); loadBots(); }
+  else toast('Error: '+r.message,'error');
+}
+
+// ── Add/Edit Bot Modal ─────────────────────────────────────────
+function openAddBot() {
+  document.getElementById('modal-bot-title').textContent = '➕ Add New Bot';
+  document.getElementById('edit-bot-id').value = '';
+  document.getElementById('bot-username').value = '';
+  document.getElementById('bot-author-id').value = '';
+  document.getElementById('bot-imei').value = '';
+  document.getElementById('bot-cookie').value = '';
+  document.getElementById('bot-prefix').value = '.';
+  document.getElementById('bot-expire').value = '';
+  document.getElementById('toggle-main').className = 'toggle';
+  document.getElementById('toggle-status').className = 'toggle on';
+  openModal('modal-bot');
+}
+
+function editBot(id) {
+  const bot = allBots.find(b=>b.author_id===id);
+  if (!bot) return;
+  document.getElementById('modal-bot-title').textContent = '✏ Edit Bot';
+  document.getElementById('edit-bot-id').value = id;
+  document.getElementById('bot-username').value = bot.username||'';
+  document.getElementById('bot-author-id').value = bot.author_id||'';
+  document.getElementById('bot-imei').value = bot.imei||'';
+  document.getElementById('bot-cookie').value = bot.session_cookies?.zpw_sek||'';
+  document.getElementById('bot-prefix').value = bot.prefix||'.';
+  document.getElementById('bot-expire').value = bot.het_han||'';
+  document.getElementById('toggle-main').className = 'toggle'+(bot.is_main_bot?' on':'');
+  document.getElementById('toggle-status').className = 'toggle'+(bot.status?' on':'');
+  openModal('modal-bot');
+}
+
+async function saveBot() {
+  const id = document.getElementById('edit-bot-id').value;
+  const payload = {
+    username: document.getElementById('bot-username').value.trim(),
+    author_id: document.getElementById('bot-author-id').value.trim(),
+    imei: document.getElementById('bot-imei').value.trim(),
+    zpw_sek: document.getElementById('bot-cookie').value.trim(),
+    prefix: document.getElementById('bot-prefix').value.trim()||'.',
+    het_han: document.getElementById('bot-expire').value.trim()||null,
+    is_main_bot: document.getElementById('toggle-main').classList.contains('on'),
+    status: document.getElementById('toggle-status').classList.contains('on'),
+  };
+  if (!payload.author_id) { toast('Author ID required','error'); return; }
+  if (!payload.imei) { toast('IMEI required','error'); return; }
+  if (!payload.zpw_sek) { toast('Session cookie required','error'); return; }
+  const method = id ? 'PUT' : 'POST';
+  const path = id ? `/gui/api/bot/${id}` : '/gui/api/bot';
+  const r = await api(method, path, payload);
+  if (r.success) {
+    toast(id ? 'Bot updated!':'Bot created!','success');
+    closeModal('modal-bot');
+    loadBots();
+  } else toast('Error: '+r.message,'error');
+}
+
+// ── Detail Modal ─────────────────────────────────────────────
+function showDetail(id) {
+  const bot = allBots.find(b=>b.author_id===id);
+  if (!bot) return;
+  document.getElementById('detail-title').textContent = `🤖 ${bot.username||'Bot'} — Detail`;
+  document.getElementById('detail-body').innerHTML = `
+    <div class="form-group"><label class="form-label">Author ID</label><input class="form-input" value="${bot.author_id||''}" readonly></div>
+    <div class="form-group"><label class="form-label">IMEI</label><input class="form-input" value="${bot.imei||''}" readonly></div>
+    <div class="form-group"><label class="form-label">Session Cookie</label><input class="form-input" value="${bot.session_cookies?.zpw_sek||''}" readonly style="font-size:10px"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Prefix</label><input class="form-input" value="${bot.prefix||''}" readonly></div>
+      <div class="form-group"><label class="form-label">Status</label><input class="form-input" value="${bot.status?'Online':'Offline'}" readonly style="color:${bot.status?'var(--green)':'var(--muted)'}"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Main Bot</label><input class="form-input" value="${bot.is_main_bot?'Yes':'No'}" readonly></div>
+      <div class="form-group"><label class="form-label">Expires</label><input class="form-input" value="${bot.het_han||'Never'}" readonly></div>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="openQR('${bot.author_id}')">📱 QR Re-login</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-detail');editBot('${bot.author_id}')">✏ Edit</button>
+    </div>
+  `;
+  openModal('modal-detail');
+}
+
+// ── QR ────────────────────────────────────────────────────────
+let _qrTargetBotId = null;
+let _qrUserInputName = '';
+let _qrUserInputPrefix = '.';
+let _qrUserInputMain = false;
+
+// Mở QR từ nút trong modal Add Bot (không có botId)
+function openQRFromAddBot() {
+  closeModal('modal-bot');
+  _qrTargetBotId = null;
+  _openQRModal();
+}
+
+// Mở QR re-login cho bot đã có (bỏ qua bước nhập info)
+async function openQR(botId) {
+  closeModal('modal-detail');
+  _qrTargetBotId = botId;
+  const bot = allBots.find(b => b.author_id === botId);
+  if (bot) {
+    _qrUserInputName   = bot.username || '';
+    _qrUserInputPrefix = bot.prefix   || '.';
+    _qrUserInputMain   = bot.is_main_bot || false;
+  }
+  _openQRModal(true); // true = skip form, languid thẳng vào scan
+}
+
+function _openQRModal(skipForm = false) {
+  // Reset modal về trạng thái ban đầu
+  document.getElementById('qr-step-info').style.display  = skipForm ? 'none' : 'block';
+  document.getElementById('qr-step-scan').style.display  = skipForm ? 'block' : 'none';
+  document.getElementById('qr-loading').style.display    = 'block';
+  document.getElementById('qr-box-inner').style.display  = 'none';
+  document.getElementById('qr-start-btn').style.display  = skipForm ? 'none' : 'inline-block';
+  if (!skipForm) {
+    document.getElementById('qr-bot-name').value   = '';
+    document.getElementById('qr-bot-prefix').value = '.';
+    document.getElementById('qr-toggle-main').className = 'toggle';
+  }
+  openModal('modal-qr');
+  if (skipForm) _launchQRFlow();
+}
+
+// Tombol "Tạo QR" — validate input rồi bắt đầu scan
+async function startQRScan() {
+  const name   = document.getElementById('qr-bot-name').value.trim();
+  const prefix = document.getElementById('qr-bot-prefix').value.trim();
+  if (!name)   { toast('Vui lòng nhập tên bot', 'error'); return; }
+  if (!prefix) { toast('Vui lòng nhập prefix', 'error'); return; }
+
+  _qrUserInputName   = name;
+  _qrUserInputPrefix = prefix;
+  _qrUserInputMain   = document.getElementById('qr-toggle-main').classList.contains('on');
+
+  // Chuyển sang bước scan
+  document.getElementById('qr-step-info').style.display = 'none';
+  document.getElementById('qr-step-scan').style.display = 'block';
+  document.getElementById('qr-start-btn').style.display = 'none';
+
+  // Preview thông tin bot
+  document.getElementById('qr-bot-info-preview').innerHTML =
+    `<b>Tên:</b> ${_qrUserInputName} &nbsp;|&nbsp; <b>Prefix:</b> ${_qrUserInputPrefix}` +
+    (_qrUserInputMain ? ' &nbsp;|&nbsp; <b>Main Bot</b>' : '');
+
+  _launchQRFlow();
+}
+
+async function _launchQRFlow() {
+  // Dừng poll cũ nếu có
+  if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+  if (currentQRSession) {
+    try { await api('POST', `/gui/api/qr/cancel/${currentQRSession}`); } catch(e) {}
+    currentQRSession = null;
+  }
+  try {
+    const r = await api('POST', '/gui/api/qr/generate', { bot_id: _qrTargetBotId });
+    if (!r.success) { toast('QR thất bại: ' + (r.message||''), 'error'); cancelQR(); return; }
+    currentQRSession = r.session_id;
+    qrPollInterval = setInterval(pollQR, 2000);
+  } catch(e) {
+    toast('Lỗi QR: ' + e.message, 'error');
+    cancelQR();
+  }
+}
+
+async function pollQR() {
+  if (!currentQRSession) return;
+  try {
+    const r = await api('GET', `/gui/api/qr/status/${currentQRSession}`);
+    const loading  = document.getElementById('qr-loading');
+    const boxInner = document.getElementById('qr-box-inner');
+    const img      = document.getElementById('qr-image');
+    const el       = document.getElementById('qr-status-text');
+
+    // Khi có ảnh QR → ẩn spinner, hiện QR
+    if (r.qr_code && loading.style.display !== 'none') {
+      loading.style.display  = 'none';
+      img.src                = 'data:image/png;base64,' + r.qr_code;
+      boxInner.style.display = 'block';
+    }
+
+    if (r.status === 'generating') {
+      // spinner đang quay
+    } else if (r.status === 'waiting_scan') {
+      el.className   = 'qr-status waiting';
+      el.textContent = '⏳ Chờ quét QR...';
+    } else if (r.status === 'waiting_confirm') {
+      el.className   = 'qr-status scanned';
+      el.textContent = '✅ Đã quét! Chờ xác nhận trên điện thoại...';
+    } else if (r.status === 'confirmed') {
+      clearInterval(qrPollInterval); qrPollInterval = null;
+      el.className   = 'qr-status confirmed';
+      el.textContent = '🎉 Đăng nhập thành công!';
+
+      if (r.qr_data) {
+        // Gắn thêm tên/prefix người dùng đã nhập vào qr_data
+        const payload = Object.assign({}, r.qr_data, {
+          username:    _qrUserInputName,
+          prefix:      _qrUserInputPrefix,
+          is_main_bot: _qrUserInputMain,
+        });
+        try {
+          const res = await api('POST', '/gui/api/bot/from-qr', payload);
+          if (!res.success) toast('Lưu bot lỗi: ' + res.message, 'error');
+        } catch(e2) { toast('Lưu bot lỗi', 'error'); }
+      }
+
+      setTimeout(() => {
+        cancelQR();
+        loadBots();
+        toast(`Bot "${_qrUserInputName}" đã đăng nhập thành công!`, 'success');
+      }, 1800);
+
+    } else if (r.status === 'failed') {
+      clearInterval(qrPollInterval); qrPollInterval = null;
+      el.className   = 'qr-status waiting';
+      el.textContent = '❌ ' + (r.message || 'Thất bại');
+      toast('QR thất bại: ' + (r.message || ''), 'error');
+      // Hiện lại nút để thử lại
+      document.getElementById('qr-start-btn').textContent = '🔄 Thử lại';
+      document.getElementById('qr-start-btn').style.display = 'inline-block';
+      document.getElementById('qr-start-btn').onclick = _launchQRFlow;
+    }
+  } catch(e) { /* bỏ qua lỗi mạng tạm thời */ }
+}
+
+function cancelQR() {
+  if (qrPollInterval) { clearInterval(qrPollInterval); qrPollInterval = null; }
+  if (currentQRSession) {
+    api('POST', `/gui/api/qr/cancel/${currentQRSession}`).catch(()=>{});
+    currentQRSession = null;
+  }
+  closeModal('modal-qr');
+}
+
+// ── Commands ──────────────────────────────────────────────────
+function populateBotSelect() {
+  const sel = document.getElementById('cmd-bot-select');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">— Select Bot —</option>' + allBots.map(b=>`<option value="${b.author_id}">${b.username||b.author_id}</option>`).join('');
+}
+
+async function loadCommands() {
+  const sel = document.getElementById('cmd-bot-select');
+  const id = sel.value;
+  const wrap = document.getElementById('cmd-table-wrap');
+  if (!id) { wrap.innerHTML = '<div class="empty"><div class="empty-icon">⌨</div>Select a bot above</div>'; return; }
+  wrap.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  try {
+    const r = await api('GET', `/gui/api/bot/${id}/commands`);
+    if (!r.success || !r.commands?.length) {
+      wrap.innerHTML = '<div class="empty"><div class="empty-icon">📭</div>No commands found</div>';
+      return;
+    }
+    wrap.innerHTML = `
+    <table class="table">
+      <thead><tr>
+        <th>Name</th><th>Description</th><th>Permission</th><th>Cooldown</th><th>Alias</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>${r.commands.map(cmd=>cmdRow(id,cmd)).join('')}</tbody>
+    </table>`;
+  } catch(e) { wrap.innerHTML = `<div class="empty" style="color:var(--red)">${e.message}</div>`; }
+}
+
+const PERM_LABELS = ['Everyone','Group Admin','Bot Admin','High Admin'];
+function cmdRow(botId, cmd) {
+  const p = cmd.permission||0;
+  return `<tr>
+    <td><strong>${cmd.name}</strong></td>
+    <td style="color:var(--muted)">${cmd.description||'—'}</td>
+    <td><span class="chip ${p>=3?'chip-purple':'chip-blue'}">${PERM_LABELS[p]||p}</span></td>
+    <td>${cmd.cooldown||0}s</td>
+    <td style="color:var(--muted)">${(cmd.alias||[]).join(', ')||'—'}</td>
+    <td><span style="color:${cmd.status?'var(--green)':'var(--muted)'}">${cmd.status?'On':'Off'}</span></td>
+    <td>
+      <button class="btn btn-ghost btn-sm" onclick="toggleCmd('${botId}','${cmd.name}',${!cmd.status})">${cmd.status?'Disable':'Enable'}</button>
+    </td>
+  </tr>`;
+}
+
+async function toggleCmd(botId, cmdName, newStatus) {
+  const r = await api('POST', `/gui/api/bot/${botId}/command/${cmdName}/toggle`, {status: newStatus});
+  if (r.success) { toast(`Command ${cmdName} ${newStatus?'enabled':'disabled'}`,'success'); loadCommands(); }
+  else toast('Error: '+r.message,'error');
+}
+
+// ── Logs ──────────────────────────────────────────────────────
+async function loadLogs() {
+  const typeSelect = document.getElementById('log-type-select');
+  const logType = typeSelect ? typeSelect.value : 'all';
+  try {
+    const r = await api('GET', `/gui/api/logs?type=${logType}`);
+    const logs = r.logs || [];
+    const html = logs.length
+      ? logs.map(l=>`<div class="log-line"><span class="log-time">${l.time||'—'}</span><span class="log-tag ${l.level}">${(l.level||'info').toUpperCase()}</span><span class="log-msg">${l.message}</span></div>`).join('')
+      : '<div style="color:var(--muted);text-align:center;padding:24px;font-family:var(--mono)">No logs found</div>';
+    ['log-body','log-body-full'].forEach(id=>{
+      const el = document.getElementById(id);
+      if (el) { el.innerHTML = html; el.scrollTop = el.scrollHeight; }
+    });
+  } catch(e) { toast('Log error: '+e.message,'error'); }
+}
+
+function clearLogDisplay() {
+  ['log-body','log-body-full'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div style="color:var(--muted);text-align:center;padding:24px;font-family:var(--mono)">Log cleared (display only)</div>';
+  });
+}
+
+function filterLogs(val) { logFilter = val; loadLogs(); }
+
+// ── Settings ──────────────────────────────────────────────────
+async function reloadConfig() {
+  const r = await api('POST', '/gui/api/reload');
+  toast(r.message || 'Config reloaded', r.success ? 'success' : 'error');
+}
+
+// ── Modal helpers ─────────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function toggleBtn(el) { el.classList.toggle('on'); }
+
+document.querySelectorAll('.modal-overlay').forEach(el=>{
+  el.addEventListener('click', e => { if(e.target===el) el.classList.remove('show'); });
+});
+
+function refreshAll() { loadBots(); if(document.getElementById('page-logs').classList.contains('active')) loadLogs(); toast('Refreshed','success'); }
+</script>
+</body>
+</html>

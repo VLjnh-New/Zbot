@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zBot — Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg: #07080d;
+            --surface: #0e0f16;
+            --surface2: #13141d;
+            --border: rgba(255,255,255,0.06);
+            --border-bright: rgba(255,255,255,0.12);
+            --accent: #f7c56a;
+            --accent2: #f7876a;
+            --accent3: #6a9af7;
+            --green: #3ddc97;
+            --red: #ff5f5f;
+            --purple: #a06af7;
+            --text: #e8e8f0;
+            --text-muted: #6b6b80;
+            --text-dim: #2e2e40;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+        .app { display: flex; height: 100vh; }
+        /* SIDEBAR */
+        .sidebar {
+            width: 230px; flex-shrink: 0;
+            background: var(--surface); border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+        }
+        .main { margin-left: 230px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+        .logo { padding: 26px 22px 18px; border-bottom: 1px solid var(--border); }
+        .logo-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(247,197,106,0.12); border: 1px solid rgba(247,197,106,0.25); border-radius: 8px; padding: 4px 10px; margin-bottom: 8px; }
+        .logo-badge span { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+        .logo-text { font-size: 20px; font-weight: 800; color: var(--text); }
+        .logo-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; letter-spacing: .8px; }
+        .nav { flex: 1; padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; }
+        .nav-label { font-size: 9.5px; color: var(--text-dim); letter-spacing: 1.5px; padding: 6px 12px 3px; font-weight: 700; }
+        .nav-item {
+            display: flex; align-items: center; gap: 11px;
+            padding: 9px 12px; border-radius: 9px; cursor: pointer;
+            color: var(--text-muted); font-size: 13px; font-weight: 600;
+            transition: all .18s; text-decoration: none; position: relative;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+        .nav-item.active { background: rgba(247,197,106,0.1); color: var(--accent); }
+        .nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 55%; background: var(--accent); border-radius: 0 2px 2px 0; }
+        .nav-item i { width: 16px; text-align: center; font-size: 13px; }
+        .nav-divider { height: 1px; background: var(--border); margin: 6px 4px; }
+        .sidebar-bottom { padding: 14px 10px; border-top: 1px solid var(--border); }
+        .user-link { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; color: var(--text-muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: all .18s; }
+        .user-link:hover { background: rgba(106,154,247,0.1); color: var(--accent3); }
+        /* TOPBAR */
+        .topbar { height: 58px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 26px; flex-shrink: 0; }
+        .topbar-title { font-size: 15px; font-weight: 700; }
+        /* CONTENT */
+        .content { flex: 1; padding: 26px; overflow-y: auto; }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn .22s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+        /* STATS */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+        .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .stat-value { font-size: 32px; font-weight: 800; line-height: 1; }
+        .c-yellow { color: var(--accent); }
+        .c-green { color: var(--green); }
+        .c-red { color: var(--red); }
+        .c-blue { color: var(--accent3); }
+        .c-purple { color: var(--purple); }
+        /* CHART */
+        .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+        .chart-title { font-size: 12.5px; font-weight: 700; color: var(--text-muted); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 16px; }
+        .chart-wrap { height: 180px; position: relative; }
+        /* SECTION HEAD */
+        .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+        .section-head h2 { font-size: 16px; font-weight: 700; }
+        /* TABLE */
+        .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+        .table-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+        .search-input-wrap { position: relative; }
+        .search-input-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; }
+        .search-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px 8px 32px; color: var(--text); font-family: inherit; font-size: 13px; outline: none; width: 220px; transition: border-color .2s; }
+        .search-input:focus { border-color: var(--accent); }
+        .search-input::placeholder { color: var(--text-muted); }
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: .8px; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--surface2); }
+        td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+        /* BADGE */
+        .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-active { background: rgba(61,220,151,0.12); color: var(--green); border: 1px solid rgba(61,220,151,0.2); }
+        .badge-inactive { background: rgba(107,107,128,0.15); color: var(--text-muted); border: 1px solid var(--border); }
+        .badge-expired { background: rgba(255,95,95,0.12); color: var(--red); border: 1px solid rgba(255,95,95,0.2); }
+        .badge-main { background: rgba(247,197,106,0.12); color: var(--accent); border: 1px solid rgba(247,197,106,0.2); }
+        /* BUTTONS */
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 9px; font-size: 13px; font-family: inherit; font-weight: 600; cursor: pointer; border: none; transition: all .18s; text-decoration: none; }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { background: #ffd07a; transform: translateY(-1px); }
+        .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--border-bright); color: var(--text); }
+        .btn-danger { background: rgba(255,95,95,0.12); color: var(--red); border: 1px solid rgba(255,95,95,0.2); }
+        .btn-danger:hover { background: rgba(255,95,95,0.22); }
+        .btn-success { background: rgba(61,220,151,0.12); color: var(--green); border: 1px solid rgba(61,220,151,0.2); }
+        .btn-success:hover { background: rgba(61,220,151,0.22); }
+        .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+        .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+        /* EMPTY */
+        .empty-state { text-align: center; padding: 50px; color: var(--text-muted); }
+        .empty-state i { font-size: 36px; color: var(--text-dim); display: block; margin-bottom: 10px; }
+        /* MODAL */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 500; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-overlay.open { display: flex; }
+        .modal { background: var(--surface); border: 1px solid var(--border-bright); border-radius: 18px; padding: 30px; width: 100%; max-width: 480px; animation: modalIn .22s cubic-bezier(.34,1.56,.64,1); max-height: 90vh; overflow-y: auto; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+        .modal-title { font-size: 16px; font-weight: 700; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        .modal-close:hover { color: var(--text); }
+        /* FORM */
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; letter-spacing: .3px; }
+        .form-input { width: 100%; padding: 10px 13px; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: none; transition: border-color .2s; }
+        .form-input:focus { border-color: var(--accent); }
+        .form-input::placeholder { color: var(--text-muted); font-family: 'Syne', sans-serif; }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        /* QR */
+        .qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; text-align: center; }
+        .qr-img-wrap { width: 180px; height: 180px; background: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .qr-img-wrap img { width: 100%; object-fit: contain; }
+        .qr-placeholder { font-size: 56px; color: #ddd; }
+        .qr-status-txt { font-size: 13px; color: var(--text-muted); }
+        .qr-pulse { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.35} }
+        /* LOGS */
+        .log-pre { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); white-space: pre-wrap; max-height: 300px; overflow-y: auto; line-height: 1.7; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+        /* DETAIL CARD */
+        .detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+        .detail-card h3 { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 7px; }
+        /* TOAST */
+        .toast-container { position: fixed; bottom: 22px; right: 22px; z-index: 999; display: flex; flex-direction: column; gap: 7px; }
+        .toast { background: var(--surface2); border: 1px solid var(--border-bright); border-radius: 11px; padding: 11px 16px; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; animation: toastIn .28s ease; max-width: 320px; }
+        @keyframes toastIn { from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none} }
+        .toast.success { border-left: 3px solid var(--green); }
+        .toast.error { border-left: 3px solid var(--red); }
+        .toast.info { border-left: 3px solid var(--accent); }
+        /* JSON editor */
+        .json-area { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; }
+
+        /* ===== POLISH ===== */
+        body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        ::selection { background: rgba(247,197,106,.25); color: var(--text); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.06); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.12); }
+        a { color: inherit; }
+        .stat-card, .chart-card, .detail-card, .table-wrap {
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+        }
+        .stat-card:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+        .btn:focus-visible, .form-input:focus, .search-input:focus { outline: 2px solid rgba(247,197,106,.45); outline-offset: 2px; }
+        .form-input, .search-input { transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+        .form-input:focus, .search-input:focus { box-shadow: 0 0 0 3px rgba(247,197,106,.12); }
+
+        /* ===== RESPONSIVE ===== */
+        .menu-toggle {
+            display: none; background: var(--surface2); color: var(--text);
+            border: 1px solid var(--border); width: 38px; height: 38px;
+            border-radius: 9px; cursor: pointer; align-items: center; justify-content: center;
+            font-size: 15px;
+        }
+        .sidebar-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55);
+            backdrop-filter: blur(4px); z-index: 90;
+        }
+        .sidebar.open ~ .sidebar-backdrop, .sidebar-backdrop.open { display: block; }
+
+        @media (max-width: 1024px) {
+            .charts-row { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            .sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+            .sidebar.open { transform: none; }
+            .main { margin-left: 0; }
+            .menu-toggle { display: inline-flex; }
+            .topbar { padding: 0 16px; gap: 10px; }
+            .topbar-title { font-size: 14px; }
+            .content { padding: 18px 14px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .stat-card { padding: 16px; }
+            .stat-value { font-size: 26px; }
+            .modal { padding: 22px; border-radius: 16px; }
+            .table-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+            .search-input { width: 100%; }
+            .actions-cell { flex-wrap: wrap; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-value { font-size: 22px; }
+            .btn { padding: 8px 12px; font-size: 12px; }
+            th, td { padding: 10px 12px; font-size: 12px; }
+            .qr-img-wrap { width: 160px; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-badge"><i class="fas fa-shield-halved" style="font-size:10px;color:var(--accent)"></i><span>ADMIN</span></div>
+            <div class="logo-text">⚡ zBot</div>
+            <div class="logo-sub">CONTROL PANEL</div>
+        </div>
+        <nav class="nav">
+            <span class="nav-label">QUẢN LÝ</span>
+            <a class="nav-item active" onclick="showSection('stats',this)"><i class="fas fa-chart-line"></i> Thống kê</a>
+            <a class="nav-item" onclick="showSection('bots',this)"><i class="fas fa-robot"></i> Quản lý Bots</a>
+            <a class="nav-item" onclick="showSection('users',this)"><i class="fas fa-users"></i> Quản lý Users</a>
+            <div class="nav-divider"></div>
+            <span class="nav-label">TOOLS</span>
+            <a class="nav-item" onclick="showSection('qr',this)"><i class="fas fa-qrcode"></i> Tạo QR Login</a>
+            <a class="nav-item" onclick="showSection('create',this)"><i class="fas fa-plus-circle"></i> Tạo Bot</a>
+            <a class="nav-item" onclick="showSection('logs',this)"><i class="fas fa-file-alt"></i> Logs</a>
+            <a class="nav-item" onclick="showSection('json',this)"><i class="fas fa-code"></i> Config JSON</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/" class="user-link"><i class="fas fa-arrow-left"></i> User Dashboard</a>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="document.querySelector('.sidebar').classList.remove('open');this.classList.remove('open');"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open');document.getElementById('sidebar-backdrop').classList.toggle('open');"><i class="fas fa-bars"></i></button>
+                <span class="topbar-title" id="topbar-title">Thống kê hệ thống</span>
+            </div>
+            <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Làm mới</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- STATS -->
+            <div id="section-stats" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-cube"></i> Tổng Bots</div>
+                        <div class="stat-value c-yellow" id="s-total">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-play-circle"></i> Hoạt động</div>
+                        <div class="stat-value c-green" id="s-active">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-stop-circle"></i> Tắt</div>
+                        <div class="stat-value c-red" id="s-inactive">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-clock"></i> Hết hạn</div>
+                        <div class="stat-value c-red" id="s-expired">—</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-users"></i> Tổng Users</div>
+                        <div class="stat-value c-blue" id="s-users">—</div>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-title"><i class="fas fa-chart-donut"></i> Trạng thái Bot</div>
+                        <div class="chart-wrap"><canvas id="chart-status"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title"><i class="fas fa-chart-bar"></i> Tổng quan hệ thống</div>
+                        <div class="chart-wrap"><canvas id="chart-overview"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTS -->
+            <div id="section-bots" class="section">
+                <div class="section-head">
+                    <h2>Danh sách Bots</h2>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-ghost btn-sm" onclick="loadBots()"><i class="fas fa-sync-alt"></i></button>
+                        <button class="btn btn-primary btn-sm" onclick="showSection('create',document.querySelector('[onclick*=create]'))"><i class="fas fa-plus"></i> Tạo Bot</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <div class="table-toolbar">
+                        <div class="search-input-wrap"><i class="fas fa-search"></i><input class="search-input" id="bot-search" placeholder="Tìm bot..." oninput="filterBots()"></div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table>
+                            <thead><tr>
+                                <th>Loại</th><th>Tên Bot</th><th>Author ID</th>
+                                <th>Prefix</th><th>Trạng thái</th><th>Kích hoạt</th>
+                                <th>Hết hạn</th><th>Hành động</th>
+                            </tr></thead>
+                            <tbody id="bots-tbody"><tr><td colspan="8"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i>Đang tải...</div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USERS -->
+            <div id="section-users" class="section">
+                <div class="section-head">
+                    <h2>Danh sách Users</h2>
+                    <button class="btn btn-ghost btn-sm" onclick="loadUsers()"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="table-wrap">
+                    <div class="table-toolbar">
+                        <div class="search-input-wrap"><i class="fas fa-search"></i><input class="search-input" id="user-search" placeholder="Tìm user..." oninput="filterUsers()"></div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table>
+                            <thead><tr><th>User ID</th><th>Tổng Bots</th><th>Đang hoạt động</th><th>Hành động</th></tr></thead>
+                            <tbody id="users-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR -->
+            <div id="section-qr" class="section">
+                <div class="section-head"><h2>Tạo QR Login cho Bot</h2></div>
+                <div style="max-width:520px">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-robot"></i> Chọn bot để đăng nhập QR</h3>
+                        <div class="form-group">
+                            <label class="form-label">Bot</label>
+                            <select class="form-input" id="qr-bot-select">
+                                <option value="">— Chọn bot —</option>
+                            </select>
+                        </div>
+                        <div class="qr-box">
+                            <div class="qr-img-wrap" id="qr-img-wrap"><div class="qr-placeholder"><i class="fas fa-qrcode"></i></div></div>
+                            <p class="qr-status-txt" id="qr-status-txt">Chọn bot và nhấn tạo QR</p>
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:14px">
+                            <button class="btn btn-primary" id="qr-gen-btn" onclick="adminGenerateQR()" style="flex:1"><i class="fas fa-qrcode"></i> Tạo QR Code</button>
+                            <button class="btn btn-ghost" id="qr-cancel-btn" onclick="adminCancelQR()" style="display:none;width:44px;flex-shrink:0"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREATE BOT -->
+            <div id="section-create" class="section">
+                <div class="section-head"><h2>Tạo Bot Mới (Admin)</h2></div>
+                <div style="max-width:560px">
+                    <div class="detail-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Tên Bot</label>
+                                <input type="text" class="form-input" id="nc-username" placeholder="Tên bot">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Prefix</label>
+                                <input type="text" class="form-input" id="nc-prefix" value="?" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Author ID <span style="color:var(--text-muted);font-weight:400">(để trống = tự tạo)</span></label>
+                            <input type="text" class="form-input" id="nc-authorid" placeholder="UUID hoặc để trống">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">IMEI</label>
+                            <input type="text" class="form-input" id="nc-imei" placeholder="Để trống = tự tạo">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cookie (zpw_sek)</label>
+                            <textarea class="form-input" id="nc-cookie" placeholder="Dán session cookie..."></textarea>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;gap:10px">
+                            <input type="checkbox" id="nc-isMain" style="width:16px;height:16px;cursor:pointer">
+                            <label for="nc-isMain" class="form-label" style="margin:0;cursor:pointer">Đặt làm Main Bot</label>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap">
+                            <button class="btn btn-primary" onclick="adminCreateBot()" style="flex:1"><i class="fas fa-save"></i> Tạo Bot</button>
+                            <button class="btn btn-ghost" onclick="adminActivateForm()" style="flex:1"><i class="fas fa-calendar-check"></i> Kích hoạt sau khi tạo</button>
+                        </div>
+                        <div id="activate-form" style="display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Kích hoạt lúc</label>
+                                    <input type="text" class="form-input" id="nc-kichhoat" placeholder="Tự động">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Số ngày (0=Unlimited)</label>
+                                    <input type="number" class="form-input" id="nc-days" value="30" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGS -->
+            <div id="section-logs" class="section">
+                <div class="section-head">
+                    <h2>System Logs</h2>
+                    <button class="btn btn-ghost btn-sm" onclick="loadLogs()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+                <div class="detail-card" style="margin-bottom:16px">
+                    <h3><i class="fas fa-times-circle" style="color:var(--red)"></i> Error Logs</h3>
+                    <pre class="log-pre" id="log-errors">—</pre>
+                </div>
+                <div class="detail-card">
+                    <h3><i class="fas fa-comment-dots" style="color:var(--accent3)"></i> Message Logs</h3>
+                    <pre class="log-pre" id="log-messages">—</pre>
+                </div>
+            </div>
+
+            <!-- JSON CONFIG -->
+            <div id="section-json" class="section">
+                <div class="section-head">
+                    <h2>Config JSON</h2>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-ghost btn-sm" onclick="loadJsonConfig()"><i class="fas fa-sync-alt"></i></button>
+                        <button class="btn btn-primary btn-sm" onclick="saveJsonConfig()"><i class="fas fa-save"></i> Lưu</button>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <h3><i class="fas fa-file-code"></i> config/login.json</h3>
+                    <textarea class="form-input json-area" id="json-editor" style="min-height:400px;font-size:12px"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ACTIVATE MODAL -->
+<div class="modal-overlay" id="activate-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">⚡ Kích hoạt Bot</span>
+            <button class="modal-close" onclick="closeModal('activate-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Bot ID</label>
+            <input type="text" class="form-input" id="act-bot-id" readonly style="color:var(--text-muted)">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Kích hoạt lúc <span style="color:var(--text-muted);font-weight:400">(bỏ trống = ngay bây giờ)</span></label>
+                <input type="text" class="form-input" id="act-kichhoat" placeholder="HH:MM:SS/DD/MM/YYYY">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số ngày (0 = Unlimited)</label>
+                <input type="number" class="form-input" id="act-days" value="30" min="0">
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost" onclick="closeModal('activate-modal')">Hủy</button>
+            <button class="btn btn-primary" onclick="confirmActivate()"><i class="fas fa-check"></i> Kích hoạt</button>
+        </div>
+    </div>
+</div>
+
+<!-- UPDATE CONFIG MODAL -->
+<div class="modal-overlay" id="update-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">🔑 Cập nhật IMEI / Cookie</span>
+            <button class="modal-close" onclick="closeModal('update-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Bot</label>
+            <input type="text" class="form-input" id="upd-bot-name" readonly style="color:var(--text-muted)">
+        </div>
+        <div class="form-group">
+            <label class="form-label">IMEI mới</label>
+            <input type="text" class="form-input" id="upd-imei" placeholder="Giữ nguyên nếu không đổi">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Cookie mới (zpw_sek)</label>
+            <textarea class="form-input" id="upd-cookie" placeholder="Paste cookie mới..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost" onclick="closeModal('update-modal')">Hủy</button>
+            <button class="btn btn-success" onclick="confirmUpdate()"><i class="fas fa-save"></i> Cập nhật</button>
+        </div>
+        <input type="hidden" id="upd-bot-id">
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+let allBots = [], allUsers = [];
+let qrSessionId = null, qrPollTimer = null;
+let activatingBotId = null, updatingBotId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadStats();
+    loadBots();
+    loadUsers();
+    loadBotsForQR();
+    loadJsonConfig();
+});
+
+// ===== LOAD DATA =====
+async function loadStats() {
+    try {
+        const data = await fetch('/api/admin/stats').then(r => r.json());
+        document.getElementById('s-total').textContent = data.total_bots ?? 0;
+        document.getElementById('s-active').textContent = data.active_bots ?? 0;
+        document.getElementById('s-inactive').textContent = data.inactive_bots ?? 0;
+        document.getElementById('s-expired').textContent = data.expired_bots ?? 0;
+        document.getElementById('s-users').textContent = data.total_users ?? 0;
+        renderCharts(data);
+    } catch { showToast('Lỗi tải thống kê', 'error'); }
+}
+
+function renderCharts(data) {
+    const t = data.total_bots || 1;
+    const statusEl = document.getElementById('chart-status');
+    if (window._chartStatus) window._chartStatus.destroy();
+    window._chartStatus = new Chart(statusEl, {
+        type: 'doughnut',
+        data: {
+            labels: ['Hoạt động', 'Tắt', 'Hết hạn'],
+            datasets: [{ data: [data.active_bots||0, data.inactive_bots||0, data.expired_bots||0], backgroundColor: ['#3ddc97','#ff5f5f','#f7c56a'], borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: { plugins: { legend: { labels: { color: '#6b6b80', font: { family: 'Syne', size: 12 }, padding: 14 } } }, cutout: '60%', responsive: true, maintainAspectRatio: false }
+    });
+    const ovEl = document.getElementById('chart-overview');
+    if (window._chartOv) window._chartOv.destroy();
+    window._chartOv = new Chart(ovEl, {
+        type: 'bar',
+        data: {
+            labels: ['Tổng', 'Hoạt động', 'Tắt', 'Hết hạn', 'Users'],
+            datasets: [{ data: [data.total_bots||0, data.active_bots||0, data.inactive_bots||0, data.expired_bots||0, data.total_users||0], backgroundColor: ['#6a9af7','#3ddc97','#ff5f5f','#f7c56a','#a06af7'], borderRadius: 6, borderWidth: 0 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#6b6b80', font: { family: 'Syne' } }, grid: { display: false }, border: { display: false } }, y: { ticks: { color: '#6b6b80', font: { family: 'Syne' }, stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.04)' }, border: { display: false } } }, responsive: true, maintainAspectRatio: false }
+    });
+}
+
+async function loadBots() {
+    try {
+        const data = await fetch('/api/admin/bots').then(r => r.json());
+        allBots = data.bots || [];
+        renderBotsTable(allBots);
+        loadBotsForQR();
+    } catch { showToast('Lỗi tải danh sách bot', 'error'); }
+}
+
+function renderBotsTable(bots) {
+    const tbody = document.getElementById('bots-tbody');
+    if (!bots.length) { tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><i class="fas fa-inbox"></i>Không có bot nào</div></td></tr>`; return; }
+    tbody.innerHTML = bots.map(bot => {
+        const now = new Date();
+        let expired = false;
+        if (bot.het_han && bot.het_han !== 'Unlimited') {
+            try { const parts = bot.het_han.split('/'); const [ti,d,m,y] = [parts[0],parts[1],parts[2],parts[3]]; expired = new Date(`${y}-${m}-${d}T${ti}`) < now; } catch {}
+        }
+        const badge = expired ? `<span class="badge badge-expired"><i class="fas fa-circle"></i> Hết hạn</span>`
+            : bot.status ? `<span class="badge badge-active"><i class="fas fa-circle"></i> Hoạt động</span>`
+            : `<span class="badge badge-inactive"><i class="fas fa-circle"></i> Tắt</span>`;
+        const typeBadge = bot.is_main_bot ? `<span class="badge badge-main">⭐ Main</span>` : `<span style="color:var(--text-muted);font-size:12px">Thường</span>`;
+        return `<tr>
+            <td>${typeBadge}</td>
+            <td><strong>${bot.username || '<em style=color:var(--text-muted)>—</em>'}</strong></td>
+            <td><span class="mono">${bot.author_id.substring(0,16)}...</span></td>
+            <td><span class="mono">${bot.prefix||'?'}</span></td>
+            <td>${badge}</td>
+            <td style="font-size:12px;color:var(--text-muted)">${bot.kich_hoat||'—'}</td>
+            <td style="font-size:12px;color:${expired?'var(--red)':'var(--text-muted)'}">${bot.het_han||'—'}</td>
+            <td><div class="actions-cell">
+                <button class="btn btn-sm ${bot.status?'btn-danger':'btn-success'}" onclick="toggleBot('${bot.author_id}', ${!bot.status})">
+                    <i class="fas fa-${bot.status?'stop':'play'}"></i> ${bot.status?'Tắt':'Bật'}
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="openActivate('${bot.author_id}')"><i class="fas fa-calendar-check"></i></button>
+                <button class="btn btn-ghost btn-sm" onclick="openUpdate('${bot.author_id}')"><i class="fas fa-key"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteBot('${bot.author_id}')"><i class="fas fa-trash"></i></button>
+            </div></td>
+        </tr>`;
+    }).join('');
+}
+
+function filterBots() {
+    const q = document.getElementById('bot-search').value.toLowerCase();
+    const filtered = allBots.filter(b => (b.username||'').toLowerCase().includes(q) || b.author_id.toLowerCase().includes(q));
+    renderBotsTable(filtered);
+}
+
+async function loadUsers() {
+    try {
+        const data = await fetch('/api/admin/users').then(r => r.json());
+        allUsers = data.users || [];
+        renderUsersTable(allUsers);
+    } catch {}
+}
+
+function renderUsersTable(users) {
+    const tbody = document.getElementById('users-tbody');
+    if (!users.length) { tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><i class="fas fa-inbox"></i>Không có user</div></td></tr>`; return; }
+    tbody.innerHTML = users.map(u => {
+        const total = u.total_bots || (u.bots?.length) || 0;
+        const active = u.active_bots || (u.bots?.filter(b=>b.status).length) || 0;
+        return `<tr>
+            <td><span class="mono">${u.user_id||u.author_id||'—'}</span></td>
+            <td>${total}</td>
+            <td><span style="color:var(--green)">${active}</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="viewUserBots('${u.user_id||u.author_id}')"><i class="fas fa-eye"></i> Xem bots</button></td>
+        </tr>`;
+    }).join('');
+}
+
+function filterUsers() {
+    const q = document.getElementById('user-search').value.toLowerCase();
+    renderUsersTable(allUsers.filter(u => (u.user_id||u.author_id||'').toLowerCase().includes(q)));
+}
+
+function viewUserBots(userId) {
+    showSection('bots', document.querySelector('[onclick*="\'bots\'"]'));
+    setTimeout(() => { document.getElementById('bot-search').value = userId; filterBots(); }, 100);
+}
+
+// ===== BOT ACTIONS =====
+async function toggleBot(botId, newStatus) {
+    try {
+        const res = await fetch(`/api/admin/bot/${botId}/toggle`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({status: newStatus}) });
+        const data = await res.json();
+        if (data.success) { showToast(`Bot ${newStatus?'đã bật':'đã tắt'}`, 'success'); refreshAll(); }
+        else showToast(data.message||'Lỗi', 'error');
+    } catch { showToast('Lỗi kết nối', 'error'); }
+}
+
+async function deleteBot(botId) {
+    if (!confirm('Xoá bot này?')) return;
+    try {
+        const res = await fetch(`/api/admin/bot/${botId}/delete`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) { showToast('Đã xoá bot', 'success'); refreshAll(); }
+        else showToast(data.message||'Lỗi', 'error');
+    } catch { showToast('Lỗi kết nối', 'error'); }
+}
+
+// ===== ACTIVATE =====
+function openActivate(botId) {
+    activatingBotId = botId;
+    document.getElementById('act-bot-id').value = botId;
+    document.getElementById('act-kichhoat').value = '';
+    document.getElementById('act-days').value = 30;
+    document.getElementById('activate-modal').classList.add('open');
+}
+
+async function confirmActivate() {
+    const days = parseInt(document.getElementById('act-days').value);
+    const kichhoat = document.getElementById('act-kichhoat').value.trim();
+    try {
+        const res = await fetch(`/api/admin/bot/${activatingBotId}/activate`, {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ days, kich_hoat: kichhoat || undefined })
+        });
+        const data = await res.json();
+        if (data.success) { closeModal('activate-modal'); showToast('Đã kích hoạt bot!', 'success'); refreshAll(); }
+        else showToast(data.message||'Lỗi', 'error');
+    } catch { showToast('Lỗi kết nối', 'error'); }
+}
+
+// ===== UPDATE CONFIG =====
+function openUpdate(botId) {
+    updatingBotId = botId;
+    const bot = allBots.find(b => b.author_id === botId);
+    document.getElementById('upd-bot-id').value = botId;
+    document.getElementById('upd-bot-name').value = (bot?.username||'') + ' — ' + botId.substring(0,16)+'...';
+    document.getElementById('upd-imei').value = '';
+    document.getElementById('upd-cookie').value = '';
+    document.getElementById('update-modal').classList.add('open');
+}
+
+async function confirmUpdate() {
+    const botId = document.getElementById('upd-bot-id').value;
+    const imei = document.getElementById('upd-imei').value.trim();
+    const cookie = document.getElementById('upd-cookie').value.trim();
+    const bot = allBots.find(b => b.author_id === botId);
+    if (!cookie && !imei) { showToast('Nhập IMEI hoặc Cookie', 'error'); return; }
+    try {
+        const res = await fetch(`/api/admin/bot/${botId}/update-config`, {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ imei: imei||bot?.imei, session_cookies: { zpw_sek: cookie||bot?.session_cookies?.zpw_sek } })
+        });
+        const data = await res.json();
+        if (data.success) { closeModal('update-modal'); showToast('Cập nhật thành công!', 'success'); refreshAll(); }
+        else showToast(data.message||'Lỗi', 'error');
+    } catch { showToast('Lỗi kết nối', 'error'); }
+}
+
+// ===== ADMIN CREATE BOT =====
+let doActivateAfterCreate = false;
+function adminActivateForm() {
+    const el = document.getElementById('activate-form');
+    doActivateAfterCreate = !doActivateAfterCreate;
+    el.style.display = doActivateAfterCreate ? 'block' : 'none';
+}
+
+async function adminCreateBot() {
+    const username = document.getElementById('nc-username').value.trim();
+    const prefix = document.getElementById('nc-prefix').value.trim() || '?';
+    const authorId = document.getElementById('nc-authorid').value.trim();
+    const imei = document.getElementById('nc-imei').value.trim();
+    const cookie = document.getElementById('nc-cookie').value.trim();
+    const isMain = document.getElementById('nc-isMain').checked;
+    if (!username) { showToast('Nhập tên bot', 'error'); return; }
+    try {
+        const res = await fetch('/api/admin/bot/create', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ username, prefix, author_id: authorId||undefined, imei: imei||undefined, zpw_sek: cookie, is_main_bot: isMain })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Bot tạo thành công!', 'success');
+            if (doActivateAfterCreate) {
+                const days = parseInt(document.getElementById('nc-days').value)||30;
+                await fetch(`/api/admin/bot/${data.bot_id}/activate`, {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ days })
+                });
+                showToast(`Đã kích hoạt ${days} ngày`, 'success');
+            }
+            ['nc-username','nc-authorid','nc-imei','nc-cookie'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('nc-prefix').value = '?';
+            document.getElementById('nc-isMain').checked = false;
+            refreshAll();
+        } else showToast(data.message||'Lỗi tạo bot', 'error');
+    } catch { showToast('Lỗi kết nối', 'error'); }
+}
+
+// ===== QR =====
+function loadBotsForQR() {
+    const sel = document.getElementById('qr-bot-select');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">— Chọn bot —</option>';
+    allBots.forEach(b => {
+        const o = document.createElement('option');
+        o.value = b.author_id;
+        o.textContent = (b.username||'Bot')+' — '+b.author_id.substring(0,14)+'...';
+        sel.appendChild(o);
+    });
+}
+
+async function adminGenerateQR() {
+    const botId = document.getElementById('qr-bot-select').value;
+    if (!botId) { showToast('Chọn bot cần login QR', 'error'); return; }
+    const btn = document.getElementById('qr-gen-btn');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tạo...';
+    document.getElementById('qr-cancel-btn').style.display = 'flex';
+    try {
+        const res = await fetch('/api/admin/qr/generate', { method: 'POST', headers: {'Content-Type':'application/json'} });
+        const data = await res.json();
+        if (data.success && data.qr_code) {
+            qrSessionId = data.session_id;
+            document.getElementById('qr-img-wrap').innerHTML = `<img src="data:image/png;base64,${data.qr_code}" alt="QR">`;
+            document.getElementById('qr-status-txt').innerHTML = '<span class="qr-pulse">⏳ Đang chờ quét QR...</span>';
+            pollAdminQR(data.session_id, botId, 0);
+        } else { showToast('Không thể tạo QR', 'error'); resetAdminQR(); }
+    } catch { showToast('Lỗi kết nối', 'error'); resetAdminQR(); }
+}
+
+function pollAdminQR(sid, botId, attempts) {
+    if (attempts > 90) { showToast('QR hết hạn', 'error'); resetAdminQR(); return; }
+    qrPollTimer = setTimeout(async () => {
+        try {
+            const res = await fetch(`/api/admin/qr/status/${sid}`);
+            const data = await res.json();
+            if (data.status === 'scanned') { document.getElementById('qr-status-txt').innerHTML = '✅ Đã quét! Đang xác nhận...'; pollAdminQR(sid, botId, attempts+1); }
+            else if (data.status === 'confirmed') {
+                const qrData = data.qr_data;
+                const zpwSek = qrData?.cookie?.zpw_sek || qrData?.zpw_sek || '';
+                const imei = qrData?.imei;
+                if (!zpwSek) { showToast('Không lấy được cookie từ QR', 'error'); resetAdminQR(); return; }
+                const bot = allBots.find(b => b.author_id === botId);
+                const upRes = await fetch(`/api/admin/bot/${botId}/update-config`, {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ imei: imei||bot?.imei, session_cookies: { zpw_sek: zpwSek } })
+                });
+                const upData = await upRes.json();
+                if (upData.success) { showToast('Cập nhật cookie QR thành công! 🎉', 'success'); refreshAll(); }
+                else showToast(upData.message||'Lỗi', 'error');
+                resetAdminQR();
+            } else { pollAdminQR(sid, botId, attempts+1); }
+        } catch { pollAdminQR(sid, botId, attempts+1); }
+    }, 1500);
+}
+
+function adminCancelQR() {
+    if (qrPollTimer) clearTimeout(qrPollTimer);
+    if (qrSessionId) fetch(`/api/admin/qr/cancel/${qrSessionId}`, { method: 'POST' });
+    resetAdminQR();
+}
+
+function resetAdminQR() {
+    qrSessionId = null;
+    const btn = document.getElementById('qr-gen-btn');
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-qrcode"></i> Tạo QR Code';
+    document.getElementById('qr-cancel-btn').style.display = 'none';
+    document.getElementById('qr-img-wrap').innerHTML = '<div class="qr-placeholder"><i class="fas fa-qrcode"></i></div>';
+    document.getElementById('qr-status-txt').textContent = 'Chọn bot và nhấn tạo QR';
+}
+
+// ===== LOGS =====
+async function loadLogs() {
+    try {
+        const data = await fetch('/api/admin/logs').then(r => r.json());
+        const errors = data.logs?.filter(l => l.type === 'Error').map(l => l.message).join('\n') || '— Không có log lỗi';
+        const msgs = data.logs?.filter(l => l.type === 'Message').map(l => l.message).join('\n') || '— Không có message log';
+        document.getElementById('log-errors').textContent = errors;
+        document.getElementById('log-messages').textContent = msgs;
+    } catch { showToast('Lỗi tải logs', 'error'); }
+}
+
+// ===== JSON CONFIG =====
+async function loadJsonConfig() {
+    try {
+        const data = await fetch('/api/admin/config').then(r => r.json());
+        document.getElementById('json-editor').value = JSON.stringify(data.config, null, 2);
+    } catch { document.getElementById('json-editor').value = '// Không tải được config'; }
+}
+
+async function saveJsonConfig() {
+    const val = document.getElementById('json-editor').value;
+    try {
+        const parsed = JSON.parse(val);
+        const res = await fetch('/api/settings/save', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(parsed)
+        });
+        const data = await res.json();
+        if (data.success) showToast('Đã lưu config!', 'success');
+        else showToast(data.message||'Lỗi lưu', 'error');
+    } catch { showToast('JSON không hợp lệ!', 'error'); }
+}
+
+// ===== NAV =====
+const TITLES = { stats: 'Thống kê hệ thống', bots: 'Quản lý Bots', users: 'Quản lý Users', qr: 'QR Login', create: 'Tạo Bot', logs: 'System Logs', json: 'Config JSON' };
+function showSection(name, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const sec = document.getElementById(`section-${name}`);
+    if (sec) sec.classList.add('active');
+    if (el) el.classList.add('active');
+    document.getElementById('topbar-title').textContent = TITLES[name] || name;
+    if (name === 'logs') loadLogs();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => { m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }); });
+
+function refreshAll() { loadStats(); loadBots(); loadUsers(); }
+
+// ===== TOAST =====
+function showToast(msg, type = 'info') {
+    const tc = document.getElementById('toast-container');
+    const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+    const colors = { success: 'var(--green)', error: 'var(--red)', info: 'var(--accent)' };
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fas ${icons[type]}" style="color:${colors[type]}"></i> ${msg}`;
+    tc.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(16px)'; t.style.transition = 'all .3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+</script>
+</body>
+</html>

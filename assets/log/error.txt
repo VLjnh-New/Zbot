@@ -1,0 +1,168 @@
+[2026-05-23 18:25:18] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-loop', '1', '-i', '/data/data/com.termux/files/usr/tmp/tmp116tz_r9.webp', '-filter_complex', 'fps=60,rotate=2*PI*n/360:c=none', '-t', '6', '-q:v', '95', '-loop', '0', '-threads', '0', '-an', 'data/assets/cache/sticker/sticker.webp']' returned non-zero exit status 1.
+[2026-05-23 18:28:51] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-loop', '1', '-i', '/data/data/com.termux/files/usr/tmp/tmpwi_s40_r.webp', '-vf', 'fps=60,rotate=2*PI*t/6:c=none:ow=hypot(iw\\,ih):oh=ow', '-t', '6', '-q:v', '95', '-loop', '0', '-threads', '0', '-an', 'data/assets/cache/sticker/sticker.webp']' returned non-zero exit status 1.
+[2026-05-23 18:30:16] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-loop', '1', '-i', '/data/data/com.termux/files/usr/tmp/tmp5vsj379b.webp', '-vf', 'fps=60,rotate=2*PI*t/6:c=none:ow=hypot(iw\\,ih):oh=ow', '-t', '6', '-q:v', '95', '-loop', '0', '-threads', '0', '-an', 'data/assets/cache/sticker/sticker.webp']' returned non-zero exit status 1.
+[2026-05-23 19:22:33] [ERROR] menu error: cannot open resource
+[2026-05-23 19:27:15] [ERROR] menu error: cannot open resource
+[2026-05-23 19:29:13] [ERROR] menu error: cannot open resource
+[2026-05-24 08:39:27] [ERROR] sticker error: HTTPSConnectionPool(host='f40-zfcloud.zdn.vn', port=443): Max retries exceeded with url: /fd66772a25ee85b0dcff/6523450858311403653?kefl=Nguy%E1%BB%85n-Ng%E1%BB%8Dc-%C3%81nh.webp (Caused by NameResolutionError("HTTPSConnection(host='f40-zfcloud.zdn.vn', port=443): Failed to resolve 'f40-zfcloud.zdn.vn' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:40:37] [ERROR] Lỗi lệnh agent: HTTPSConnectionPool(host='tt-group-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/group/quote?zpw_ver=645&zpw_type=24&nretry=0 (Caused by NameResolutionError("HTTPSConnection(host='tt-group-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-group-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:27] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:28] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:28] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:33] [ERROR] Lỗi khi lấy thông tin người dùng 5336799070104922112: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:34] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:35] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:42] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:42] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:42] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:43] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 08:54:44] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-05-24 09:08:41] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-05-24 09:11:51] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-05-24 09:57:29] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-05-24 09:57:42] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-05-24 13:17:05] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-05-24 15:09:54] [ERROR] menu error: cannot unpack non-iterable NoneType object
+[2026-05-24 15:10:11] [ERROR] menu error: cannot unpack non-iterable Image object
+[2026-05-24 16:39:56] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-05-24 16:39:56] [ERROR] Lỗi khi lấy thông tin người dùng 8073023877526457113: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-05-24 16:39:56] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-05-25 07:18:28] [ERROR] info draw error: y1 must be greater than or equal to y0
+[2026-05-25 09:43:57] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: Error #-69 when sending requests: Retry limit
+[2026-05-25 09:43:58] [ERROR] Lỗi khi lấy thông tin người dùng 6681944758951941547: Error #-69 when sending requests: Retry limit
+[2026-05-25 10:05:02] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: Error #-69 when sending requests: Retry limit
+[2026-05-25 10:05:03] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: Error #-69 when sending requests: Retry limit
+[2026-05-25 10:05:03] [ERROR] Lỗi khi lấy thông tin người dùng 7373848354560882226: Error #-69 when sending requests: Retry limit
+[2026-05-25 15:00:26] [ERROR] Lỗi khi lấy thông tin người dùng 7920629705311810811: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-26 14:46:36] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-26 15:04:24] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-26 15:04:24] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-26 15:05:48] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-05-26 15:08:55] [ERROR] Lỗi lệnh null: 'zrcapis' object has no attribute 'mainBot'
+[2026-05-26 15:10:39] [ERROR] Lỗi lệnh null: 'zrcapis' object has no attribute 'mainBot'
+[2026-05-26 15:13:49] [ERROR] Lỗi lệnh null: 'zrcapis' object has no attribute 'sendMMessage'
+[2026-05-26 15:15:03] [ERROR] Lỗi lệnh null: name 'Message' is not defined
+[2026-05-26 15:19:45] [ERROR] Lỗi lệnh null: name 'MessageObject' is not defined
+[2026-05-26 15:20:07] [ERROR] Lỗi lệnh null: name 'MessageObject' is not defined
+[2026-05-26 15:22:58] [ERROR] Lỗi lệnh null: 'dict' object has no attribute 'msgId'
+[2026-05-26 15:24:30] [ERROR] Lỗi lệnh null: 'globalMsgId'
+[2026-05-26 15:25:21] [ERROR] Lỗi lệnh null: 'globalMsgId'
+[2026-05-26 15:26:10] [ERROR] Lỗi lệnh null: 'cliMsgId'
+[2026-05-26 15:26:50] [ERROR] Lỗi lệnh null: 'cliMsgId'
+[2026-05-28 08:50:24] [ERROR] whoami list draw error: draw_admin_list() takes 0 positional arguments but 2 positional arguments (and 1 keyword-only argument) were given
+[2026-05-28 09:08:56] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-28 10:34:46] [ERROR] Lỗi lệnh multibot: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-28 17:15:37] [ERROR] Lỗi khi lấy thông tin người dùng None: 'NoneType' object has no attribute 'get'
+[2026-05-28 17:26:32] [ERROR] Lỗi lệnh soundcloud: 'zrcapis' object has no attribute 'scStates'
+[2026-05-29 06:26:38] [ERROR] Lỗi khi lấy thông tin người dùng 5677919788048189355: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-30 21:53:32] [ERROR] Lỗi khi lấy thông tin người dùng 7757217370936265152: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-05-31 19:50:37] [ERROR] Lỗi khi lấy thông tin người dùng 4665610933646331311: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-02 09:04:25] [ERROR] Lỗi khi lấy thông tin người dùng 5996983134373769054: Error #-69 when sending requests: Retry limit
+[2026-06-03 19:23:11] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-03 19:23:57] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-04 07:30:22] [ERROR] Lỗi khi lấy thông tin người dùng 6409220501779783183: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-04 09:30:12] [ERROR] [meme] sticker send error idx=0: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=0: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=1: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=2: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=3: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=4: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=5: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=6: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=7: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=8: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 09:54:56] [ERROR] [meme] sticker send error idx=9: SendAPi.sendCustomSticker() got an unexpected keyword argument 'thread_id'. Did you mean 'threadId'?
+[2026-06-04 10:10:06] [ERROR] Lỗi khi lấy thông tin người dùng 423865715533420273: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-04 10:12:56] [ERROR] Lỗi khi lấy thông tin người dùng 8353244367824186876: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-06-04 10:12:56] [ERROR] Lỗi khi lấy thông tin người dùng 2121266477491363680: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-06-04 10:13:15] [ERROR] Lỗi khi lấy thông tin người dùng 2121266477491363680: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-04 17:45:29] [ERROR] Lỗi khi lấy thông tin người dùng 5546382591088590853: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-04 19:25:56] [ERROR] Lỗi khi lấy thông tin người dùng 2167048368854481135: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 00:19:11] [ERROR] Lỗi khi lấy thông tin người dùng 1212568896881981230: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 00:19:11] [ERROR] Lỗi khi lấy thông tin người dùng 9108961054200308628: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 00:19:13] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 00:19:17] [ERROR] Lỗi khi lấy thông tin người dùng 725627206347468780: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 15:35:13] [ERROR] Lỗi khi lấy thông tin người dùng 8991918300392599726: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 15:35:13] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-05 15:35:18] [ERROR] Lỗi khi lấy thông tin người dùng 3651789027744885584: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-05 15:35:18] [ERROR] Lỗi khi lấy thông tin người dùng 2472434845810055602: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-05 15:35:18] [ERROR] Lỗi khi lấy thông tin người dùng 8661830457538804168: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-05 15:35:18] [ERROR] Lỗi khi lấy thông tin người dùng 5246325953931719219: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-05 16:14:59] [ERROR] Lỗi khi lấy thông tin người dùng 7823338836256311919: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-06-05 16:14:59] [ERROR] Lỗi khi lấy thông tin người dùng 5701337005261481186: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-06-06 11:53:01] [ERROR] Lỗi khi lấy thông tin người dùng 289583608307385699: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-06 11:53:01] [ERROR] Lỗi khi lấy thông tin người dùng 289583608307385699: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-06 17:04:35] [ERROR] Lỗi khi lấy thông tin người dùng 7560034017262897037: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-06 17:12:17] [ERROR] [TikTok] upload error: SendAPi.sendRemoteVideo() got multiple values for argument 'duration'
+[2026-06-06 19:54:35] [ERROR] Lỗi khi lấy thông tin người dùng 7279556126516536929: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-06 19:54:50] [ERROR] Lỗi khi lấy thông tin người dùng 5332048594685133314: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-07 09:47:02] [ERROR] Lỗi khi lấy thông tin người dùng 7146998439120947528: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-07 09:56:18] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-07 09:56:33] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-07 10:26:35] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-07 19:22:22] [ERROR] Lỗi khi lấy thông tin người dùng 289583608307385699: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-07 19:27:38] [ERROR] Lỗi khi lấy thông tin người dùng 5140592955999655216: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-07 23:54:15] [ERROR] Lỗi khi lấy thông tin người dùng 4051248031219675688: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-06-08 09:58:05] [ERROR] Lỗi khi lấy thông tin người dùng 1610132712662318152: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-06-08 11:05:54] [ERROR] Lỗi khi lấy thông tin người dùng 8991918300392599726: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-08 19:38:52] [ERROR] Lỗi khi lấy thông tin người dùng 289583608307385699: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-08 19:39:09] [ERROR] Lỗi khi lấy thông tin người dùng 498440199584161530: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-08 19:39:11] [ERROR] Lỗi khi lấy thông tin người dùng 957102154521720664: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-08 20:27:58] [ERROR] Lỗi khi lấy thông tin người dùng 5140592955999655216: ('Connection aborted.', ConnectionAbortedError(103, 'Software caused connection abort'))
+[2026-06-09 08:08:05] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: Error #-69 when sending requests: Retry limit
+[2026-06-09 18:37:53] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-09 18:40:14] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-10 09:59:58] [ERROR] Lỗi khi lấy thông tin người dùng 5806274377922918020: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-10 14:00:51] [ERROR] Lỗi lệnh null: 'cliMsgId'
+[2026-06-10 17:19:11] [ERROR] Lỗi khi lấy thông tin người dùng 1184806961420637025: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-10 20:02:57] [ERROR] Lỗi khi lấy thông tin người dùng 817192761014638896: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-10 20:02:57] [ERROR] Lỗi khi lấy thông tin người dùng 817192761014638896: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-11 12:24:45] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-11 12:26:06] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-11 16:47:51] [ERROR] Lỗi khi lấy thông tin người dùng 7759184465443174334: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-11 17:51:13] [ERROR] Lỗi khi lấy thông tin người dùng 5336799070104922112: 'NoneType' object has no attribute 'get'
+[2026-06-11 17:51:13] [ERROR] Lỗi khi lấy thông tin người dùng 5336799070104922112: 'NoneType' object has no attribute 'get'
+[2026-06-11 17:51:48] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: 'NoneType' object has no attribute 'get'
+[2026-06-11 17:51:48] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: 'NoneType' object has no attribute 'get'
+[2026-06-11 18:19:35] [ERROR] sticker error: data/assets/cache/sticker/sticker.webp not found
+[2026-06-11 19:49:58] [ERROR] Lỗi khi lấy thông tin người dùng 1304724703957290108: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-11 20:32:35] [ERROR] Lỗi khi lấy thông tin người dùng 5806274377922918020: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-11 20:32:35] [ERROR] Lỗi khi lấy thông tin người dùng 7028756823664783340: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-12 13:10:07] [ERROR] Lỗi khi lấy thông tin người dùng 2006725750383855550: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-12 15:01:27] [ERROR] Lỗi khi lấy thông tin người dùng 8484961584213280720: Error #-69 when sending requests: Retry limit
+[2026-06-12 15:02:06] [ERROR] Lỗi khi lấy thông tin người dùng 211458566452879359: Error #-69 when sending requests: Retry limit
+[2026-06-12 15:02:07] [ERROR] Lỗi khi lấy thông tin người dùng 5410372263958043506: Error #-69 when sending requests: Retry limit
+[2026-06-12 15:02:07] [ERROR] Lỗi khi lấy thông tin người dùng 997785214125811656: Error #-69 when sending requests: Retry limit
+[2026-06-12 15:02:07] [ERROR] Lỗi khi lấy thông tin người dùng 8696365396635243208: Error #-69 when sending requests: Retry limit
+[2026-06-12 15:02:07] [ERROR] Lỗi khi lấy thông tin người dùng 997785214125811656: Error #-69 when sending requests: Retry limit
+[2026-06-12 16:47:07] [ERROR] Lỗi khi lấy thông tin người dùng 5336799070104922112: 'NoneType' object has no attribute 'get'
+[2026-06-12 16:47:07] [ERROR] Lỗi khi lấy thông tin người dùng 5336799070104922112: 'NoneType' object has no attribute 'get'
+[2026-06-12 17:20:55] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: 'NoneType' object has no attribute 'get'
+[2026-06-12 18:12:47] [ERROR] Lỗi khi lấy thông tin người dùng 6501670641533609309: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-12 19:02:13] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-12 19:02:13] [ERROR] Lỗi khi lấy thông tin người dùng 8484961584213280720: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-12 19:02:13] [ERROR] Lỗi khi lấy thông tin người dùng 7759184465443174334: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-12 19:02:29] [ERROR] topchat draw error: 'normalUrl'
+[2026-06-13 12:42:13] [ERROR] Lỗi khi lấy thông tin người dùng 5564084968735049767: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-13 12:42:26] [ERROR] Lỗi khi lấy thông tin người dùng 5471477462242973694: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-14 10:41:21] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: 'NoneType' object has no attribute 'get'
+[2026-06-17 16:09:02] [ERROR] Lỗi khi lấy thông tin người dùng 8174658164043772258: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-17 16:09:02] [ERROR] Lỗi khi lấy thông tin người dùng 289728275548800098: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-17 20:27:52] [ERROR] Lỗi khi lấy thông tin người dùng 7068891796507754110: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by NameResolutionError("HTTPSConnection(host='tt-profile-wpa.chat.zalo.me', port=443): Failed to resolve 'tt-profile-wpa.chat.zalo.me' ([Errno 7] No address associated with hostname)"))
+[2026-06-18 06:49:46] [ERROR] Lỗi lệnh tutien: name '_cmd_pk' is not defined
+[2026-06-18 20:17:49] [ERROR] Lỗi khi lấy thông tin người dùng 7003717788883624226: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-20 11:24:18] [ERROR] Lỗi khi lấy thông tin người dùng 4309927752263561640: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-27 07:33:41] [ERROR] Lỗi khi lấy thông tin người dùng 3611996936742527024: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-27 11:52:57] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-27 11:54:16] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-06-27 13:39:28] [ERROR] Lỗi khi lấy thông tin người dùng 1605747661333998680: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-27 15:17:34] [ERROR] Lỗi khi lấy thông tin người dùng 3703502488181625602: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-27 20:39:27] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: 'NoneType' object has no attribute 'get'
+[2026-06-28 11:15:10] [ERROR] Lỗi khi lấy thông tin người dùng 1515252877632888855: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-06-28 17:25:07] [ERROR] Lỗi khi lấy thông tin người dùng 4568748335243418880: 'NoneType' object has no attribute 'get'
+[2026-06-28 20:13:43] [ERROR] Lỗi khi lấy thông tin người dùng 2847949803235987605: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-28 20:13:47] [ERROR] Lỗi khi lấy thông tin người dùng 3172478652079746913: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+[2026-06-28 20:13:51] [ERROR] Lỗi khi lấy thông tin người dùng 5320584070272654001: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-28 20:13:51] [ERROR] Lỗi khi lấy thông tin người dùng 5320584070272654001: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-28 20:13:51] [ERROR] Lỗi khi lấy thông tin người dùng 3172478652079746913: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-06-28 21:54:52] [ERROR] Lỗi khi lấy thông tin người dùng 849987440929228204: 'NoneType' object has no attribute 'get'

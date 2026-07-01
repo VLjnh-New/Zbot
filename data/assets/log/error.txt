@@ -1,0 +1,106 @@
+[2026-05-08 12:29:35] [ERROR] menu error: cannot open resource
+[2026-05-09 17:22:28] [ERROR] Lỗi lệnh soundcloud: name 'SearchSong' is not defined
+[2026-05-09 17:29:26] [ERROR] Lỗi lệnh soundcloud: 
+[2026-05-09 17:31:45] [ERROR] Lỗi lệnh soundcloud: 
+[2026-05-09 18:04:41] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-09 19:00:47] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-10 10:25:07] [ERROR] Lỗi khi lấy thông tin người dùng 2317805439880296506: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-10 11:48:21] [ERROR] Lỗi khi lấy thông tin người dùng 6604967327061246137: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 01:36:03] [ERROR] Lỗi khi lấy thông tin người dùng 2901150129063204946: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 04:51:08] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: Error #-69 when sending requests: Retry limit
+[2026-05-11 04:51:08] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: Error #-69 when sending requests: Retry limit
+[2026-05-11 04:52:37] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: Error #-69 when sending requests: Retry limit
+[2026-05-11 04:53:18] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: Error #-69 when sending requests: Retry limit
+[2026-05-11 05:00:36] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: Error #-69 when sending requests: Retry limit
+[2026-05-11 05:00:45] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: Error #-69 when sending requests: Retry limit
+[2026-05-11 05:00:48] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: Error #-69 when sending requests: Retry limit
+[2026-05-11 05:00:54] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: Error #-69 when sending requests: Retry limit
+[2026-05-11 06:22:25] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 06:22:25] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 08:00:22] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: Error #-69 when sending requests: Retry limit
+[2026-05-11 08:01:48] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 08:42:12] [ERROR] Lỗi khi lấy thông tin người dùng 5658099260483844501: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 08:53:11] [ERROR] menu error: [Errno 28] No space left on device
+[2026-05-11 10:56:33] [ERROR] Lỗi khi lấy thông tin người dùng 5342131516678216499: Error #-69 when sending requests: Retry limit
+[2026-05-11 12:45:52] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 14:24:01] [ERROR] Lỗi khi lấy thông tin người dùng 5658099260483844501: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 16:30:39] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 16:52:45] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 16:52:45] [ERROR] Lỗi khi lấy thông tin người dùng 2760419041589926494: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 17:14:02] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 17:14:02] [ERROR] Lỗi khi lấy thông tin người dùng 8391790364433347429: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 17:14:02] [ERROR] Lỗi khi lấy thông tin người dùng 445241417073187133: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-11 17:14:38] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-05-11 18:10:12] [ERROR] Lỗi khi lấy thông tin người dùng 7332336573079639761: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-13 19:18:35] [ERROR] Lỗi khi lấy thông tin người dùng 4101774030988191484: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-13 19:18:57] [ERROR] Lỗi khi lấy thông tin người dùng 4304156927223165611: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-13 19:22:03] [ERROR] Lỗi khi lấy thông tin người dùng 5346650569800551203: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-13 19:35:01] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-05-13 19:35:33] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-05-13 19:37:41] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: HTTPSConnectionPool(host='tt-profile-wpa.chat.zalo.me', port=443): Max retries exceeded with url: /api/social/friend/getprofiles/v2?zpw_ver=645&zpw_type=24 (Caused by SSLError(SSLError(5, '[SSL: UNEXPECTED_EOF_WHILE_READING] unexpected eof while reading (_ssl.c:2658)')))
+[2026-05-16 13:33:55] [ERROR] Lỗi lệnh info: 'Message' object has no attribute 'strip'
+[2026-05-16 13:48:02] [ERROR] Lỗi lệnh info: _make_command() takes 1 positional argument but 6 were given
+[2026-05-16 18:02:52] [ERROR] Lỗi lệnh source: 'Message' object has no attribute 'strip'
+[2026-05-16 18:08:36] [ERROR] Lỗi lệnh getlink: 'Message' object has no attribute 'strip'
+[2026-05-16 18:08:46] [ERROR] Lỗi lệnh getlink: 'Message' object has no attribute 'strip'
+[2026-05-16 18:10:36] [ERROR] Lỗi lệnh getlink: 'Message' object has no attribute 'strip'
+[2026-05-16 21:24:02] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: 'NoneType' object has no attribute 'get'
+[2026-05-16 21:24:02] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: 'NoneType' object has no attribute 'get'
+[2026-05-16 22:23:18] [ERROR] Lỗi lệnh getlink: 'Message' object has no attribute 'strip'
+[2026-05-16 22:25:18] [ERROR] Lỗi lệnh source: 'Message' object has no attribute 'strip'
+[2026-05-17 00:14:00] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-17 00:14:07] [ERROR] Lỗi khi lấy thông tin người dùng 4359204938105221635: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-17 00:14:07] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-17 18:56:22] [ERROR] Lỗi khi lấy thông tin người dùng 4007608580332279949: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-18 18:00:41] [ERROR] Lỗi khi lấy thông tin người dùng [{"pos": 0, "len": 15, "uid": "9132360030137036972", "type": 0}]: 'NoneType' object has no attribute 'get'
+[2026-05-18 20:04:31] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-18 20:05:02] [ERROR] Lỗi khi lấy thông tin người dùng 702240555565204910: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-18 20:20:16] [ERROR] Lỗi lệnh pinterest: name 'c' is not defined
+[2026-05-19 19:19:49] [ERROR] Lỗi khi lấy thông tin người dùng 9132360030137036972: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-19 19:19:49] [ERROR] Lỗi khi lấy thông tin người dùng 8121080494117699188: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-19 19:19:49] [ERROR] Lỗi khi lấy thông tin người dùng 9106913812949675294: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-20 12:32:26] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 12:57:39] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 12:57:48] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 12:59:35] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 12:59:45] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 13:00:01] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 13:02:05] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 13:02:19] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 13:05:56] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 13:08:17] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 16:50:26] [ERROR] Lỗi lệnh test: type object 'MsgStyle' has no attribute 'CAUTION'
+[2026-05-20 16:50:35] [ERROR] Lỗi lệnh test: type object 'MsgStyle' has no attribute 'CAUTION'
+[2026-05-20 16:58:00] [ERROR] Lỗi lệnh multibot: 'dict' object has no attribute 'text'
+[2026-05-20 17:37:34] [ERROR] Lỗi lệnh multibot: sequence item 0: expected str instance, tuple found
+[2026-05-20 19:32:23] [ERROR] Lỗi khi lấy thông tin người dùng 8121078333395320436: Error #-69 when sending requests: Retry limit
+[2026-05-20 19:34:37] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-i', '/data/data/com.termux/files/usr/tmp/tmp8sbgjobt.jxl', '/data/data/com.termux/files/usr/tmp/tmp8sbgjobt.jpg']' returned non-zero exit status 1.
+[2026-05-20 19:44:28] [ERROR] sticker error: Cần cài pillow-jxl-plugin để xử lý ảnh JXL:
+  pip install pillow-jxl-plugin
+[2026-05-20 19:47:02] [ERROR] sticker error: Cần cài pillow-jxl-plugin để xử lý ảnh JXL:
+  pip install pillow-jxl-plugin
+[2026-05-20 19:50:52] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-i', '/data/data/com.termux/files/usr/tmp/tmpym77vny8.jxl', '/data/data/com.termux/files/usr/tmp/tmpym77vny8.jpg']' returned non-zero exit status 1.
+[2026-05-20 19:50:52] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-i', '/data/data/com.termux/files/usr/tmp/tmp6f1b5tgz.jxl', '/data/data/com.termux/files/usr/tmp/tmp6f1b5tgz.jpg']' returned non-zero exit status 1.
+[2026-05-20 19:51:54] [ERROR] sticker error: Không đọc được ảnh JXL: module 'jxlpy' has no attribute 'JXLImagePlugin'
+[2026-05-20 19:53:48] [ERROR] sticker error: Không đọc được ảnh JXL: '_jxlpy.JXLPyDecoder' object has no attribute 'get_pixels'
+[2026-05-20 19:55:22] [ERROR] sticker error: Không đọc được ảnh JXL: too many values to unpack (expected 2)
+[2026-05-21 07:49:12] [ERROR] Lỗi khi lấy thông tin người dùng 554411910424972150: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-22 11:19:34] [ERROR] Lỗi khi lấy thông tin người dùng 5439632382690756353: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-22 11:35:50] [ERROR] Lỗi khi lấy thông tin người dùng 3691295904750400765: Expecting value: line 1 column 1 (char 0)
+[2026-05-22 12:46:58] [ERROR] Lỗi lệnh zing: 'dict' object has no attribute 'msgId'
+[2026-05-22 12:51:38] [ERROR] Lỗi lệnh zing: 'dict' object has no attribute 'msgId'
+[2026-05-22 13:23:07] [ERROR] Lỗi khi lấy thông tin người dùng 9019533617765428204: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-22 13:23:21] [ERROR] Lỗi khi lấy thông tin người dùng 6302067838057537458: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-05-22 20:27:34] [ERROR] Lỗi khi lấy thông tin người dùng 6124460622028494649: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[2026-05-22 20:48:14] [ERROR] Lỗi lệnh call: 'zrcapis' object has no attribute 'randomInt'
+[2026-05-22 20:48:40] [ERROR] Lỗi lệnh call: 'zrcapis' object has no attribute 'randomInt'
+[2026-05-22 20:55:07] [ERROR] Lỗi lệnh call: 'zrcapis' object has no attribute 'randomInt'
+[2026-05-23 06:05:42] [ERROR] sticker error: Command '['/data/data/com.termux/files/usr/bin/ffmpeg', '-y', '-loop', '1', '-i', '/data/data/com.termux/files/usr/tmp/tmpnvn86gy7.webp', '-filter_complex', 'fps=60,rotate=2*PI*n/360:c=none', '-t', '6', '-q:v', '95', '-loop', '0', '-threads', '0', '-an', 'assets/cache/sticker/sticker.webp']' returned non-zero exit status 1.
+[2026-05-23 06:20:18] [ERROR] Lỗi khi lấy thông tin người dùng -1: 'NoneType' object has no attribute 'get'
+[2026-05-23 10:13:37] [ERROR] Lỗi lệnh key-as: name 'prefix' is not defined
+[2026-05-23 10:17:30] [ERROR] Lỗi lệnh key-as: name 'p' is not defined
+[2026-05-23 10:43:15] [ERROR] Lỗi lệnh key-as: name 'userId' is not defined
+[2026-05-23 10:44:30] [ERROR] Lỗi lệnh key-as: name 'userId' is not defined
+[2026-05-23 10:50:50] [ERROR] Lỗi lệnh key-as: name 'userId' is not defined
+[2026-05-23 15:16:52] [ERROR] Lỗi lệnh key-as: name 'userId' is not defined
+[2026-05-23 15:41:53] [ERROR] sticker error: BytesCreate() got an unexpected keyword argument 'spin'

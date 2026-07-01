@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-robot"></i>
+                <span>Bot Management System</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/create" class="nav-link"><i class="fas fa-plus"></i> Create Bot</a></li>
+                <li><a href="/logs" class="nav-link"><i class="fas fa-file-alt"></i> Logs</a></li>
+                <li><a href="/settings" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-bots">{{ total_bots }}</div>
+                    <div class="stat-label">Total Bots</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="active-bots">0</div>
+                    <div class="stat-label">Active Bots</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="inactive-bots">0</div>
+                    <div class="stat-label">Inactive Bots</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section">
+            <div class="section-header">
+                <h2>Your Bots</h2>
+                <a href="/create" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create New Bot
+                </a>
+            </div>
+
+            <div id="bots-container" class="bots-grid">
+                {% if bots %}
+                    {% for bot in bots %}
+                    <div class="bot-card" data-bot-id="{{ bot.author_id }}">
+                        <div class="bot-header">
+                            <div class="bot-info">
+                                <h3>{{ bot.username }}</h3>
+                                <p class="bot-id">ID: {{ bot.author_id[:12] }}...</p>
+                            </div>
+                            <span class="status-badge {% if bot.status %}active{% else %}inactive{% endif %}">
+                                {% if bot.status %}<i class="fas fa-circle"></i> Active{% else %}<i class="fas fa-circle"></i> Inactive{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="bot-details">
+                            <div class="detail-row">
+                                <span class="label">Prefix:</span>
+                                <span class="value">{{ bot.prefix }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Type:</span>
+                                <span class="value">{% if bot.is_main_bot %}<span class="badge-main">Main Bot</span>{% else %}<span class="badge-normal">Normal</span>{% endif %}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Last Activity:</span>
+                                <span class="value">{{ bot.last_activity }}</span>
+                            </div>
+                        </div>
+
+                        <div class="bot-actions">
+                            <a href="/bot/{{ bot.author_id }}" class="btn btn-info btn-sm">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                            <button class="btn btn-warning btn-sm btn-edit" data-bot-id="{{ bot.author_id }}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm btn-delete" data-bot-id="{{ bot.author_id }}">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No bots yet</h3>
+                    <p>Create your first bot to get started</p>
+                    <a href="/create" class="btn btn-primary">Create Bot</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Bot</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="editForm">
+                <div class="form-group">
+                    <label>Bot Name</label>
+                    <input type="text" id="editUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Prefix</label>
+                    <input type="text" id="editPrefix" class="form-control" maxlength="3">
+                </div>
+                <div class="form-group">
+                    <label>Session Key</label>
+                    <textarea id="editSessionKey" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editStatus"> Active
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modalClose">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        $(document).ready(function() {
+            // Load stats
+            loadStats();
+
+            // Delete bot
+            $('.btn-delete').on('click', function() {
+                const botId = $(this).data('bot-id');
+                if (confirm('Are you sure you want to delete this bot?')) {
+                    deleteBot(botId);
+                }
+            });
+
+            // Edit bot
+            $('.btn-edit').on('click', function() {
+                const botId = $(this).data('bot-id');
+                editBot(botId);
+            });
+
+            // Modal close
+            $('.modal-close, #modalClose').on('click', function() {
+                $('#editModal').css('display', 'none');
+            });
+
+            // Close modal when clicking outside
+            $(window).on('click', function(e) {
+                if (e.target.id === 'editModal') {
+                    $('#editModal').css('display', 'none');
+                }
+            });
+        });
+
+        function loadStats() {
+            $.ajax({
+                url: '/api/stats',
+                method: 'GET',
+                success: function(data) {
+                    $('#total-bots').text(data.total_bots);
+                    $('#active-bots').text(data.active_bots);
+                    $('#inactive-bots').text(data.inactive_bots);
+                }
+            });
+        }
+
+        function deleteBot(botId) {
+            $.ajax({
+                url: '/api/bot/' + botId + '/delete',
+                method: 'POST',
+                success: function(response) {
+                    if (response.success) {
+                        $('[data-bot-id="' + botId + '"]').fadeOut(function() {
+                            $(this).remove();
+                        });
+                        loadStats();
+                    }
+                },
+                error: function() {
+                    alert('Error deleting bot');
+                }
+            });
+        }
+
+        function editBot(botId) {
+            const botCard = $('[data-bot-id="' + botId + '"]');
+            const username = botCard.find('h3').text();
+            const prefix = botCard.find('.detail-row:contains("Prefix")').find('.value').text();
+
+            $('#editUsername').val(username);
+            $('#editPrefix').val(prefix);
+            $('#editModal').data('bot-id', botId);
+            $('#editModal').css('display', 'flex');
+
+            $('#editForm').off('submit').on('submit', function(e) {
+                e.preventDefault();
+                saveBot(botId);
+            });
+        }
+
+        function saveBot(botId) {
+            const data = {
+                username: $('#editUsername').val(),
+                prefix: $('#editPrefix').val(),
+                zpw_sek: $('#editSessionKey').val(),
+                status: $('#editStatus').is(':checked')
+            };
+
+            $.ajax({
+                url: '/api/bot/' + botId + '/update',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function(response) {
+                    if (response.success) {
+                        location.reload();
+                    }
+                },
+                error: function() {
+                    alert('Error updating bot');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

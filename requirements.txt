@@ -1,0 +1,36 @@
+# zBot - Requirements
+# Generated from full source scan of all .py files
+
+# HTTP & Networking
+aiohttp
+aiofiles
+requests
+requests-oauthlib
+websocket-client
+
+# Web Framework
+flask
+flask-cors
+
+# HTML Parsing
+beautifulsoup4
+
+# Image Processing
+Pillow
+filetype
+
+# QR Code
+qrcode[pil]
+
+# Cryptography
+pycryptodome
+
+# AI / LLM
+google-genai
+openai
+
+# Utilities
+emoji
+munch
+python-dotenv
+yt-dlp
